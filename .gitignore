@@ -1,0 +1,13 @@
+# Cache Files
+.pnpm-store/
+
+# TODO & TemporaryFiles
+temp/
+TODO
+
+# Claude Code local overrides (not shared with the team)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# System Files
+.DS_Store
