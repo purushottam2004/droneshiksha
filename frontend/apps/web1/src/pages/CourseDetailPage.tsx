@@ -1,0 +1,92 @@
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { EnquiryForm } from '../components/EnquiryForm'
+import { ButtonLink, PageHero } from '../components/ui'
+import { getCourse } from '../data/courses'
+import { batches } from '../data/industries'
+
+export function CourseDetailPage() {
+  const { slug } = useParams()
+  const course = slug ? getCourse(slug) : undefined
+  if (!course) return <Navigate to="/solutions/training" replace />
+
+  const relatedBatches = batches.filter((b) => b.course.includes(course.title.split('(')[0].trim()) || course.title.includes(b.course.split('(')[0].trim()))
+
+  return (
+    <>
+      <PageHero
+        title={course.title}
+        description={course.summary}
+        actions={
+          <>
+            <ButtonLink to="/contact">Enquire now</ButtonLink>
+            <ButtonLink to="/downloads" variant="ghost">
+              Download brochure
+            </ButtonLink>
+          </>
+        }
+      />
+
+      <section className="py-16">
+        <div className="container-ds grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="space-y-8">
+            <Block title="Course overview" body={course.overview} />
+            <Block title="Eligibility" body={course.eligibility} />
+            <Block title="Duration" body={course.duration} />
+            <Block title="Fees" body={course.fees} />
+            <div>
+              <h2 className="font-display text-2xl font-bold text-navy">Curriculum</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
+                {course.curriculum.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-display text-2xl font-bold text-navy">Learning outcomes</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
+                {course.outcomes.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <Block title="Certification" body={course.certification} />
+            <div>
+              <h2 className="font-display text-2xl font-bold text-navy">Upcoming batches</h2>
+              {relatedBatches.length ? (
+                <ul className="mt-3 space-y-2 text-sm text-muted">
+                  {relatedBatches.map((b) => (
+                    <li key={b.id}>
+                      {b.schedule} · {b.location} · {b.seats}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-sm text-muted">
+                  Dates to be announced.{' '}
+                  <Link to="/batches" className="text-electric underline">
+                    Register interest
+                  </Link>
+                </p>
+              )}
+            </div>
+          </div>
+          <EnquiryForm
+            defaultCategory="Drone Training & Education"
+            defaultOffering={course.title}
+            title="Enquire about this course"
+            submitLabel="Enquire now"
+          />
+        </div>
+      </section>
+    </>
+  )
+}
+
+function Block({ title, body }: { title: string; body: string }) {
+  return (
+    <div>
+      <h2 className="font-display text-2xl font-bold text-navy">{title}</h2>
+      <p className="mt-3 leading-relaxed text-muted">{body}</p>
+    </div>
+  )
+}

@@ -1,0 +1,313 @@
+export type PurchaseMethod =
+  | 'buy'
+  | 'buy-or-quote'
+  | 'quote'
+  | 'proposal'
+
+export type Product = {
+  id: string
+  slug: string
+  name: string
+  category: string
+  summary: string
+  overview: string
+  features: string[]
+  specifications: { label: string; value: string }[]
+  applications: string[]
+  configurations: string[]
+  price: number | null
+  priceLabel: string
+  purchaseMethod: PurchaseMethod
+  featured?: boolean
+  imageTone: string
+}
+
+export const productCategories = [
+  'Drone Soccer',
+  'Arenas & Infrastructure',
+  'FPV & Racing',
+  'Accessories & Spares',
+  'Industrial Platforms',
+] as const
+
+export const products: Product[] = [
+  {
+    id: 'soccer-ball',
+    slug: 'drone-soccer-ball',
+    name: 'Drone Soccer Ball',
+    category: 'Drone Soccer',
+    summary: 'Competition-ready drone soccer ball for training and matches.',
+    overview:
+      'Durable drone soccer ball designed for indoor arenas and organised play. Suitable for academies, schools and clubs.',
+    features: ['Arena-ready durability', 'Club & academy friendly', 'Bulk order support'],
+    specifications: [
+      { label: 'Use case', value: 'Drone soccer matches & training' },
+      { label: 'Availability', value: 'Standard & bulk packs' },
+      { label: 'Warranty', value: 'As per product warranty policy' },
+    ],
+    applications: ['Schools', 'Colleges', 'Sports academies', 'Corporate events'],
+    configurations: ['Single unit', 'Team pack', 'Bulk institutional pack'],
+    price: 14999,
+    priceLabel: '₹14,999',
+    purchaseMethod: 'buy-or-quote',
+    featured: true,
+    imageTone: '#007BFF',
+  },
+  {
+    id: 'team-kit',
+    slug: 'drone-soccer-team-kit',
+    name: 'Drone Soccer Team Kit',
+    category: 'Drone Soccer',
+    summary: 'Matched kit for competitive drone soccer teams.',
+    overview: 'Team kit bundling competition essentials for organised drone soccer squads.',
+    features: ['Team-ready bundle', 'Training & match use', 'Quote support for custom branding'],
+    specifications: [
+      { label: 'Contents', value: 'Team essentials pack (details on request)' },
+      { label: 'Customisation', value: 'Branding options on quote' },
+    ],
+    applications: ['Inter-school competitions', 'College leagues', 'Academies'],
+    configurations: ['Standard team kit', 'Custom branded kit'],
+    price: 89999,
+    priceLabel: '₹89,999',
+    purchaseMethod: 'buy-or-quote',
+    featured: true,
+    imageTone: '#00D4FF',
+  },
+  {
+    id: 'standard-arena',
+    slug: 'standard-drone-soccer-arena',
+    name: 'Standard Drone Soccer Arena',
+    category: 'Arenas & Infrastructure',
+    summary: 'Fixed-spec indoor drone soccer arena package.',
+    overview:
+      'Standard arena package for institutions ready to host drone soccer with defined dimensions and safety provisions.',
+    features: ['Standard layout', 'Safety-oriented design', 'Installation support available'],
+    specifications: [
+      { label: 'Type', value: 'Standard indoor arena' },
+      { label: 'Installation', value: 'Optional commissioning' },
+    ],
+    applications: ['Schools', 'Colleges', 'Sports centres'],
+    configurations: ['Arena only', 'Arena + installation'],
+    price: 499999,
+    priceLabel: '₹4,99,999',
+    purchaseMethod: 'buy',
+    featured: true,
+    imageTone: '#0B192F',
+  },
+  {
+    id: 'custom-arena',
+    slug: 'custom-drone-soccer-arena',
+    name: 'Customised Drone Soccer Arena',
+    category: 'Arenas & Infrastructure',
+    summary: 'Bespoke arena design for unique venues and branding.',
+    overview: 'Custom arena engineering for non-standard spaces, branding and competition formats.',
+    features: ['Site-specific design', 'Commissioning available', 'Proposal-led delivery'],
+    specifications: [{ label: 'Scope', value: 'Custom — based on site survey' }],
+    applications: ['Large campuses', 'Dedicated sports venues', 'Corporate experience centres'],
+    configurations: ['Design + supply', 'Turnkey install'],
+    price: null,
+    priceLabel: 'Request a Quote',
+    purchaseMethod: 'quote',
+    featured: true,
+    imageTone: '#003A75',
+  },
+  {
+    id: 'batteries',
+    slug: 'drone-batteries-chargers',
+    name: 'Batteries, Chargers & Controllers',
+    category: 'Accessories & Spares',
+    summary: 'Essential power and control accessories for drone fleets.',
+    overview: 'Batteries, chargers and controllers for training fleets, sports drones and operational platforms.',
+    features: ['Fleet-ready SKUs', 'Compatible accessory sets', 'Fast replenishment for institutions'],
+    specifications: [
+      { label: 'Range', value: 'Multiple capacities (confirm per platform)' },
+      { label: 'Sales', value: 'Online purchase' },
+    ],
+    applications: ['Training centres', 'Sports teams', 'Service fleets'],
+    configurations: ['Single units', 'Bulk packs'],
+    price: 4999,
+    priceLabel: 'From ₹4,999',
+    purchaseMethod: 'buy',
+    featured: true,
+    imageTone: '#1A3A5C',
+  },
+  {
+    id: 'spares',
+    slug: 'drone-spare-parts',
+    name: 'Spare Parts',
+    category: 'Accessories & Spares',
+    summary: 'Props, frames, motors and maintenance spares.',
+    overview: 'Common spare parts to keep training, sports and service drones flight-ready.',
+    features: ['Maintenance essentials', 'Quick ship SKUs', 'Bulk institutional orders'],
+    specifications: [{ label: 'Catalogue', value: 'Expanding SKU list' }],
+    applications: ['Workshops', 'Arenas', 'Service operations'],
+    configurations: ['Individual parts', 'Maintenance kits'],
+    price: 999,
+    priceLabel: 'From ₹999',
+    purchaseMethod: 'buy',
+    featured: true,
+    imageTone: '#245B8A',
+  },
+  {
+    id: 'fpv-racing',
+    slug: 'fpv-racing-drone',
+    name: 'FPV Racing Drone',
+    category: 'FPV & Racing',
+    summary: 'Agile FPV platforms for racing and experiential flying.',
+    overview: 'FPV racing drones for tracks, competitions and pilot training programmes.',
+    features: ['Racing agility', 'Training & competition use', 'Quote for custom builds'],
+    specifications: [
+      { label: 'Class', value: 'FPV racing' },
+      { label: 'Purchase', value: 'Buy online or request quote' },
+    ],
+    applications: ['Racing clubs', 'Campus events', 'Pilot training'],
+    configurations: ['Ready-to-fly', 'Custom race setup'],
+    price: 34999,
+    priceLabel: 'From ₹34,999',
+    purchaseMethod: 'buy-or-quote',
+    featured: true,
+    imageTone: '#007BFF',
+  },
+  {
+    id: 'industrial-custom',
+    slug: 'custom-industrial-drone',
+    name: 'Customised Industrial Drone',
+    category: 'Industrial Platforms',
+    summary: 'Bespoke industrial platforms with optional AI payloads.',
+    overview:
+      'Custom design and manufacturing for surveillance, survey, agriculture, inspection, logistics and warehouse use cases — with AI integration where feasible.',
+    features: [
+      'Requirement-led design',
+      'Payload integration',
+      'AI options: detection, CV, autonomy, edge processing',
+    ],
+    specifications: [{ label: 'Delivery model', value: 'Quotation / proposal based' }],
+    applications: [
+      'Surveillance',
+      'Survey',
+      'Agriculture',
+      'Inspection',
+      'Logistics',
+      'Warehouse inventory',
+    ],
+    configurations: ['Airframe only', 'Airframe + payload', 'Airframe + AI stack'],
+    price: null,
+    priceLabel: 'Request a Quote',
+    purchaseMethod: 'quote',
+    featured: true,
+    imageTone: '#0B192F',
+  },
+  {
+    id: 'turnkey-sports',
+    slug: 'turnkey-drone-sports-solution',
+    name: 'Turnkey Drone Sports Solution',
+    category: 'Arenas & Infrastructure',
+    summary: 'End-to-end sports programme: gear, arena, training and events.',
+    overview: 'Complete drone sports deployment covering equipment, infrastructure, training and launch events.',
+    features: ['Single-partner delivery', 'Training + events', 'Proposal-based scoping'],
+    specifications: [{ label: 'Engagement', value: 'Request a Proposal' }],
+    applications: ['Institutions', 'Sports academies', 'Corporate campuses'],
+    configurations: ['Pilot programme', 'Full campus rollout'],
+    price: null,
+    priceLabel: 'Request a Proposal',
+    purchaseMethod: 'proposal',
+    imageTone: '#00A3C4',
+  },
+  {
+    id: 'surveillance-drone',
+    slug: 'surveillance-drone',
+    name: 'Surveillance Drone',
+    category: 'Industrial Platforms',
+    summary: 'Aerial surveillance platforms for security and monitoring.',
+    overview: 'Surveillance-oriented drone platforms configurable for persistent monitoring missions.',
+    features: ['Mission-configurable', 'Optional AI surveillance stack', 'Quote-based configurations'],
+    specifications: [{ label: 'Sales model', value: 'Catalogue + quote' }],
+    applications: ['Security', 'Perimeter monitoring', 'Public safety support'],
+    configurations: ['Standard', 'AI-enabled'],
+    price: null,
+    priceLabel: 'Request a Quote',
+    purchaseMethod: 'quote',
+    featured: true,
+    imageTone: '#0E2A4A',
+  },
+  {
+    id: 'survey-drone',
+    slug: 'survey-grade-drone',
+    name: 'Survey-Grade Drone',
+    category: 'Industrial Platforms',
+    summary: 'Mapping and survey platforms for geospatial projects.',
+    overview: 'Survey-grade platforms for mapping, topography and engineering surveys.',
+    features: ['Survey mission focus', 'Pairs with data processing services', 'Custom payloads available'],
+    specifications: [{ label: 'Sales model', value: 'Quote' }],
+    applications: ['Land survey', 'Infrastructure', 'Mining'],
+    configurations: ['Mapping kit', 'Custom sensor suite'],
+    price: null,
+    priceLabel: 'Request a Quote',
+    purchaseMethod: 'quote',
+    featured: true,
+    imageTone: '#123556',
+  },
+  {
+    id: 'agri-drone',
+    slug: 'agricultural-drone',
+    name: 'Agricultural Drone',
+    category: 'Industrial Platforms',
+    summary: 'Spray and scout platforms for agricultural operations.',
+    overview: 'Agricultural drones for spraying and crop monitoring workflows.',
+    features: ['Field operations focus', 'Training pathways available', 'Customisation on request'],
+    specifications: [{ label: 'Sales model', value: 'Quote' }],
+    applications: ['Farming', 'Agri-business', 'Cooperatives'],
+    configurations: ['Spray', 'Scout', 'Combined'],
+    price: null,
+    priceLabel: 'Request a Quote',
+    purchaseMethod: 'quote',
+    featured: true,
+    imageTone: '#1B4D3E',
+  },
+  {
+    id: 'inspection-drone',
+    slug: 'industrial-inspection-drone',
+    name: 'Industrial Inspection Drone',
+    category: 'Industrial Platforms',
+    summary: 'Inspection platforms for assets, solar and power lines.',
+    overview: 'Inspection drones for industrial assets, solar plants and utilities.',
+    features: ['Close-inspection capable configurations', 'Optional defect-detection AI', 'Service pairing available'],
+    specifications: [{ label: 'Sales model', value: 'Quote' }],
+    applications: ['Industry', 'Solar', 'Utilities'],
+    configurations: ['Visual inspection', 'AI-assisted defect detection'],
+    price: null,
+    priceLabel: 'Request a Quote',
+    purchaseMethod: 'quote',
+    featured: true,
+    imageTone: '#2C3E50',
+  },
+  {
+    id: 'logistics-drone',
+    slug: 'logistics-warehouse-drone',
+    name: 'Logistics & Warehouse Management Drone',
+    category: 'Industrial Platforms',
+    summary: 'Logistics, delivery and inventory monitoring platforms.',
+    overview: 'Drones for logistics, cargo concepts and warehouse inventory monitoring with optional automation.',
+    features: ['Logistics & warehouse focus', 'Inventory automation options', 'Feasibility-led AI'],
+    specifications: [{ label: 'Sales model', value: 'Quote' }],
+    applications: ['Warehouses', 'Supply chain', 'E-commerce ops'],
+    configurations: ['Monitoring', 'Logistics concept platforms'],
+    price: null,
+    priceLabel: 'Request a Quote',
+    purchaseMethod: 'quote',
+    featured: true,
+    imageTone: '#1A365D',
+  },
+]
+
+export function getProduct(slug: string) {
+  return products.find((p) => p.slug === slug)
+}
+
+export function formatInr(amount: number) {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(amount)
+}
