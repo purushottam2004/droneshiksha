@@ -20,9 +20,9 @@ This file applies to **every** task in this monorepo.
 
 **Always push to `main`.** Do **not** create feature branches or open PRs for routine work. Commit on `main` and `git push origin main`. This overrides generic CONTRIBUTING “don’t push to main” guidance while the project is in development.
 
-## DroneShiksha site (`frontend/apps/web1`)
+## DroneShiksha site (`frontend/apps/web`)
 
-Development mode only. Full documentation will be updated once the site is productionized.
+Deployable app path is `frontend/apps/web`. Development mode only. Full documentation will be updated once the site is productionized.
 
 ## GitHub
 

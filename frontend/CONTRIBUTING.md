@@ -14,8 +14,8 @@ Cursor / VS Code: repo-root [`.vscode/settings.json`](../.vscode/settings.json) 
 
 ## Where to change code
 
-- **Product behaviour / pages** → `apps/<app>/` (`web`, `web2`, `web1`)
-- **Shared UI or auth** → `packages/ui`, `packages/auth` (coordinate — both apps depend on them)
+- **Product behaviour / pages** → `apps/<app>/` (`web` = DroneShiksha deployable site, `web2`)
+- **Shared UI or auth** → `packages/ui`, `packages/auth` (coordinate when an app depends on them)
 - **Generated Database types** → `packages/db` (`pnpm --filter @repo/db run generate` after a migration)
 - Prefer existing patterns in `@repo/ui` and `@repo/auth` over one-off copies
 

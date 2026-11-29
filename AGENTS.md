@@ -16,9 +16,9 @@ This file applies to **every** task in this monorepo.
 
 This overrides the generic “don’t push to main” branch guidance in [CONTRIBUTING.md](./CONTRIBUTING.md) while the project is in development.
 
-## DroneShiksha site (`frontend/apps/web1`)
+## DroneShiksha site (`frontend/apps/web`)
 
-- `frontend/apps/web1` is the DroneShiksha Technologies website.
+- `frontend/apps/web` is the DroneShiksha Technologies website (the deployable app).
 - It is in **development mode only** (placeholders, demo checkout, incomplete business inputs).
 - Keep product/docs changes light. **Full documentation will be updated once the site is productionized** — do not treat current READMEs / policies / pricing copy as final production docs.
 

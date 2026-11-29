@@ -35,20 +35,19 @@ Vite loads shared env from this folder first, then `apps/<app>/.env*` (app value
 
 Never put `SUPABASE_SECRET_KEY` in frontend env files.
 
-Optional app-specific overrides: [`apps/web/.env.example`](./apps/web/.env.example), [`apps/web2/.env.example`](./apps/web2/.env.example), [`apps/web1/.env.example`](./apps/web1/.env.example).
+Optional app-specific overrides: [`apps/web/.env.example`](./apps/web/.env.example), [`apps/web2/.env.example`](./apps/web2/.env.example).
 
 ### Run
 
 ```bash
 pnpm dev                          # all apps in parallel
-pnpm --filter web run dev         # web only
+pnpm --filter web run dev         # DroneShiksha site (web) — deployable app
 pnpm --filter web2 run dev        # web2 only
-pnpm --filter web1 run dev        # DroneShiksha site (web1)
 ```
 
-Vite typically serves apps on ports **5173** / **5174** / **5175** (`web1`).
+Vite typically serves apps on ports **5173** (`web`) / **5174** (`web2`).
 
-On Vercel, keep a `vercel.json` with a rewrite of `/(.*)` → `/index.html` in the project Root Directory. Copies live at [`vercel.json`](./vercel.json), [`apps/web/vercel.json`](./apps/web/vercel.json), [`apps/web2/vercel.json`](./apps/web2/vercel.json), and [`apps/web1/vercel.json`](./apps/web1/vercel.json). Use the app copy when Root Directory is `frontend/apps/web`, `frontend/apps/web2`, or `frontend/apps/web1`, and the frontend copy when Root Directory is `frontend`. Without it, client-side routes 404 on refresh.
+On Vercel, keep a `vercel.json` with a rewrite of `/(.*)` → `/index.html` in the project Root Directory. Copies live at [`vercel.json`](./vercel.json), [`apps/web/vercel.json`](./apps/web/vercel.json), and [`apps/web2/vercel.json`](./apps/web2/vercel.json). Use the app copy when Root Directory is `frontend/apps/web` or `frontend/apps/web2`, and the frontend copy when Root Directory is `frontend`. Without it, client-side routes 404 on refresh.
 
 Browser flows that need backend + DB belong in **[../e2e/](../e2e/README.md)**. Playwright will build + preview these apps (or reuse `pnpm dev` if it is already up). Contribution rules: [CONTRIBUTING.md](./CONTRIBUTING.md).
 
