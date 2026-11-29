@@ -10,6 +10,18 @@ This file applies to **every** task in this monorepo.
 4. Do **not** edit the codebase or create a commit until that reading is done for the packages in scope.
 5. **Before any commit:** run the mandatory checks in [CONTRIBUTING.md — Before committing](./CONTRIBUTING.md#before-committing-mandatory) for every package you touched. Do not commit on type-check-only or “seeded OK” when lint/tests/e2e apply.
 
+## Git / branches (this repo)
+
+**Always push to `main`.** Do **not** create feature branches or open PRs for routine work in this repository. Commit on `main` and `git push origin main`.
+
+This overrides the generic “don’t push to main” branch guidance in [CONTRIBUTING.md](./CONTRIBUTING.md) while the project is in development.
+
+## DroneShiksha site (`frontend/apps/web1`)
+
+- `frontend/apps/web1` is the DroneShiksha Technologies website.
+- It is in **development mode only** (placeholders, demo checkout, incomplete business inputs).
+- Keep product/docs changes light. **Full documentation will be updated once the site is productionized** — do not treat current READMEs / policies / pricing copy as final production docs.
+
 ## GitHub
 
 Use the **`gh` CLI** for all GitHub work in this repo: issues, pull requests, checks, releases, branch/PR inspection, and reviewing CI failures. Prefer `gh` over the GitHub website or inventing raw `curl`/`api.github.com` calls.

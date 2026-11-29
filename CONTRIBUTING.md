@@ -25,7 +25,9 @@ Do not mix them: do not run seeds from `backend/`, and do not run the API or bac
 
 ## Branches
 
-Work from an up-to-date `stage` (or the branch your team designates), never commit directly to `main` / `stage` unless you own releases.
+**This repository (development):** agents and contributors **always commit and push to `main`** — no feature branches / PRs for routine work. See root [AGENTS.md](./AGENTS.md).
+
+Template default (for when this project is productionized): work from an up-to-date `stage` (or the branch your team designates), never commit directly to `main` / `stage` unless you own releases.
 
 | Prefix | Use |
 | --- | --- |

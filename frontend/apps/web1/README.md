@@ -2,6 +2,8 @@
 
 Corporate website, training enquiry and e-commerce storefront for **DroneShiksha Technologies**.
 
+**Status: development mode only.** Placeholders, demo checkout, and draft copy are expected. Full documentation will be updated once the site is productionized.
+
 ## Run
 
 From `frontend/`:
