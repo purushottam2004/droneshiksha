@@ -1,3 +1,8 @@
 packages:
   - apps/*
   - packages/*
+
+# Required by pnpm 11+: allow esbuild's install script (Vite / Tailwind tooling).
+# Without this, Vercel `pnpm install` fails with ERR_PNPM_IGNORED_BUILDS.
+onlyBuiltDependencies:
+  - esbuild
