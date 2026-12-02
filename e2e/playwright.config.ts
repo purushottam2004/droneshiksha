@@ -74,7 +74,9 @@ export default defineConfig({
   projects: [
     {
       name: "web",
-      testMatch: /(?:^|\/)(smoke|login|hello)\.spec\.ts$/,
+      // DroneShiksha marketing site: public homepage + enquiry/admin flow.
+      // Template login/hello specs belong to web2.
+      testMatch: /(?:^|\/)(smoke|enquiries-admin)\.spec\.ts$/,
       use: {
         ...devices["Desktop Chrome"],
         baseURL: WEB_URL,

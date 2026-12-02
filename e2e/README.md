@@ -11,8 +11,8 @@ Stack setup: [../supabase/SETUP_GUIDE.md](../supabase/SETUP_GUIDE.md) · [../bac
 
 | Project | App | Port | Specs |
 | --- | --- | --- | --- |
-| `web` | `frontend/apps/web` | `5173` | `tests/smoke.spec.ts`, `tests/login.spec.ts`, `tests/hello.spec.ts` |
-| `web2` | `frontend/apps/web2` | `5174` | same shared specs |
+| `web` | `frontend/apps/web` | `5173` | `tests/smoke.spec.ts`, `tests/enquiries-admin.spec.ts` |
+| `web2` | `frontend/apps/web2` | `5174` | `tests/smoke.spec.ts`, `tests/login.spec.ts`, `tests/hello.spec.ts` |
 
 ## Prerequisites
 

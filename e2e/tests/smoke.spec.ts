@@ -21,11 +21,31 @@ test.describe("Smoke Tests", () => {
     await expect(body).not.toBeEmpty();
   });
 
-  test("should redirect unauthenticated users to /login", async ({ page }) => {
+  test("should redirect unauthenticated users to /login", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name === "web",
+      "DroneShiksha web homepage is public; admin auth is under /admin"
+    );
+
     await page.goto("/");
 
     await page.waitForURL("**/login**");
     await expect(page).toHaveURL(/\/login/);
     await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+  });
+
+  test("should keep the public homepage open without forcing login", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "web",
+      "Public marketing homepage behaviour is web-only"
+    );
+
+    await page.goto("/");
+    await expect(page).toHaveURL("/");
+    await expect(page.getByText("DroneShiksha Technologies").first()).toBeVisible();
   });
 });

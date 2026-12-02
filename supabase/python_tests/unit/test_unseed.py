@@ -39,9 +39,9 @@ def test_main_rejects_all_and_table_name_together(monkeypatch):
     assert exc_info.value.code == 2
 
 
-def test_make_steps_includes_users_and_seed_assets():
+def test_make_steps_includes_enquiries_users_and_seed_assets():
     names = [name for name, _fn in unseed.make_steps(MagicMock())]
-    assert names == ["users", "seed_assets"]
+    assert names == ["enquiries", "users", "seed_assets"]
 
 
 def test_resolve_table_name_seed_assets():
@@ -49,6 +49,23 @@ def test_resolve_table_name_seed_assets():
     assert (
         unseed.resolve_table_name("storage.seed_assets", ["users", "seed_assets"]) == "seed_assets"
     )
+
+
+def test_resolve_table_name_enquiries():
+    assert unseed.resolve_table_name("enquiries", ["enquiries", "users"]) == "enquiries"
+    assert unseed.resolve_table_name("public.enquiries", ["enquiries", "users"]) == "enquiries"
+
+
+def test_wipe_enquiries_deletes_in_batches():
+    supabase = MagicMock()
+    supabase.table.return_value.select.return_value.limit.return_value.execute.side_effect = [
+        SimpleNamespace(data=[{"id": "e1"}, {"id": "e2"}]),
+        SimpleNamespace(data=[]),
+    ]
+
+    unseed.wipe_enquiries(supabase)
+
+    supabase.table.return_value.delete.return_value.in_.assert_called_once_with("id", ["e1", "e2"])
 
 
 def test_wipe_seed_assets_removes_object():

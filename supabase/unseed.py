@@ -80,14 +80,30 @@ def wipe_seed_assets(supabase) -> None:
         print_info(f"{SEED_ASSETS_BUCKET}: {exc} (object may already be gone)")
 
 
+def wipe_enquiries(supabase) -> None:
+    print_info("Wiping public.enquiries")
+    total = 0
+    while True:
+        rows = supabase.table("enquiries").select("id").limit(BATCH).execute().data or []
+        if not rows:
+            break
+        ids = [row["id"] for row in rows]
+        supabase.table("enquiries").delete().in_("id", ids).execute()
+        total += len(ids)
+    print_success(f"public.enquiries: wiped {total} row(s)")
+
+
 def make_steps(supabase):
     return (
+        ("enquiries", lambda: wipe_enquiries(supabase)),
         ("users", lambda: wipe_users(supabase)),
         ("seed_assets", lambda: wipe_seed_assets(supabase)),
     )
 
 
 TABLE_ALIASES = {
+    "enquiries": "enquiries",
+    "public.enquiries": "enquiries",
     "users": "users",
     "public.users": "users",
     "seed_assets": "seed_assets",

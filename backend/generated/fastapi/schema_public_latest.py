@@ -29,6 +29,29 @@ class CustomModelUpdate(CustomModel):
 # Note: These are the base Row models that include all fields.
 
 
+class EnquiriesBaseSchema(CustomModel):
+    """Enquiries Base Schema."""
+
+    # Primary Keys
+    id: UUID4
+
+    # Columns
+    category: str
+    city: str
+    consent: bool
+    created_at: datetime.datetime
+    designation: str | None = Field(default=None)
+    email: str
+    full_name: str
+    mobile: str
+    offering: str
+    organisation: str
+    public_id: str
+    requirements: str
+    source_path: str
+    state: str
+
+
 class UsersBaseSchema(CustomModel):
     """Users Base Schema."""
 
@@ -45,6 +68,31 @@ class UsersBaseSchema(CustomModel):
 # INSERT CLASSES
 # Note: These models are used for insert operations. Auto-generated fields
 # (like IDs and timestamps) are optional.
+
+
+class EnquiriesInsert(CustomModelInsert):
+    """Enquiries Insert Schema."""
+
+    # Primary Keys
+    id: UUID4 | None = Field(default=None)
+
+    # Required fields
+    category: str
+    city: str
+    consent: bool
+    email: str
+    full_name: str
+    mobile: str
+    organisation: str
+    public_id: str
+    requirements: str
+    source_path: str
+    state: str
+
+    # Optional fields
+    created_at: datetime.datetime | None = Field(default=None)
+    designation: str | None = Field(default=None)
+    offering: str | None = Field(default=None)
 
 
 class UsersInsert(CustomModelInsert):
@@ -70,6 +118,29 @@ class UsersInsert(CustomModelInsert):
 # Note: These models are used for update operations. All fields are optional.
 
 
+class EnquiriesUpdate(CustomModelUpdate):
+    """Enquiries Update Schema."""
+
+    # Primary Keys
+    id: UUID4 | None = Field(default=None)
+
+    # Optional fields
+    category: str | None = Field(default=None)
+    city: str | None = Field(default=None)
+    consent: bool | None = Field(default=None)
+    created_at: datetime.datetime | None = Field(default=None)
+    designation: str | None = Field(default=None)
+    email: str | None = Field(default=None)
+    full_name: str | None = Field(default=None)
+    mobile: str | None = Field(default=None)
+    offering: str | None = Field(default=None)
+    organisation: str | None = Field(default=None)
+    public_id: str | None = Field(default=None)
+    requirements: str | None = Field(default=None)
+    source_path: str | None = Field(default=None)
+    state: str | None = Field(default=None)
+
+
 class UsersUpdate(CustomModelUpdate):
     """Users Update Schema."""
 
@@ -90,6 +161,15 @@ class UsersUpdate(CustomModelUpdate):
 
 
 # OPERATIONAL CLASSES
+
+
+class Enquiries(EnquiriesBaseSchema):
+    """Enquiries Schema for Pydantic.
+
+    Inherits from EnquiriesBaseSchema. Add any customization here.
+    """
+
+    pass
 
 
 class Users(UsersBaseSchema):

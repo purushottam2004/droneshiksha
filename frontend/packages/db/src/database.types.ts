@@ -34,6 +34,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      enquiries: {
+        Row: {
+          id: string
+          public_id: string
+          created_at: string
+          full_name: string
+          mobile: string
+          email: string
+          organisation: string
+          designation: string | null
+          city: string
+          state: string
+          category: string
+          offering: string
+          requirements: string
+          consent: boolean
+          source_path: string
+        }
+        Insert: {
+          id?: string
+          public_id: string
+          created_at?: string
+          full_name: string
+          mobile: string
+          email: string
+          organisation: string
+          designation?: string | null
+          city: string
+          state: string
+          category: string
+          offering?: string
+          requirements: string
+          consent: boolean
+          source_path: string
+        }
+        Update: {
+          id?: string
+          public_id?: string
+          created_at?: string
+          full_name?: string
+          mobile?: string
+          email?: string
+          organisation?: string
+          designation?: string | null
+          city?: string
+          state?: string
+          category?: string
+          offering?: string
+          requirements?: string
+          consent?: boolean
+          source_path?: string
+        }
+        Relationships: []
+      }
       users: {
         Row: {
           created_at: string

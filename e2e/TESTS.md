@@ -4,9 +4,16 @@ Tracked Playwright specs under `tests/`. How to run them: [README.md](./README.m
 
 Recorder specs live in gitignored `video_test/` folders and are not listed here.
 
-## Shared (`--project=web` or `--project=web2`)
-
 Credentials: [`tests/helpers/auth.ts`](./tests/helpers/auth.ts) (defaults match `supabase/python_seeds/data/_001_data_users.py`).
+
+## `web` (`frontend/apps/web` — DroneShiksha)
+
+| File | What it covers |
+| --- | --- |
+| [`tests/smoke.spec.ts`](./tests/smoke.spec.ts) | Homepage loads; public homepage stays open without forcing `/login`. |
+| [`tests/enquiries-admin.spec.ts`](./tests/enquiries-admin.spec.ts) | Contact enquiry persists via Vercel `/api` + Blob; `/admin` password gate lists it. Full flow needs a deployed base URL + `ADMIN_PASSWORD`. |
+
+## `web2` (`frontend/apps/web2` — template auth demo)
 
 | File | What it covers |
 | --- | --- |

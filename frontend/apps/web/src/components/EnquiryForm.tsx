@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useLocation } from 'react-router-dom'
 import { enquiryCategories } from '../data/site'
-import { saveEnquiry } from '../lib/storage'
+import { createEnquiry } from '../lib/enquiryApi'
 import { Button } from './ui'
 
 type Props = {
@@ -23,34 +23,43 @@ export function EnquiryForm({
   const location = useLocation()
   const [submittedId, setSubmittedId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [submitting, setSubmitting] = useState(false)
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError(null)
-    const form = new FormData(event.currentTarget)
-    const consent = form.get('consent') === 'on'
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const consent = formData.get('consent') === 'on'
     if (!consent) {
       setError('Please consent to be contacted.')
       return
     }
 
-    const record = saveEnquiry({
-      fullName: String(form.get('fullName') ?? '').trim(),
-      mobile: String(form.get('mobile') ?? '').trim(),
-      email: String(form.get('email') ?? '').trim(),
-      organisation: String(form.get('organisation') ?? '').trim(),
-      designation: String(form.get('designation') ?? '').trim() || undefined,
-      city: String(form.get('city') ?? '').trim(),
-      state: String(form.get('state') ?? '').trim(),
-      category: String(form.get('category') ?? '').trim(),
-      offering: String(form.get('offering') ?? '').trim(),
-      requirements: String(form.get('requirements') ?? '').trim(),
-      consent,
-      sourcePath: location.pathname,
-    })
+    setSubmitting(true)
+    try {
+      const record = await createEnquiry({
+        full_name: String(formData.get('fullName') ?? '').trim(),
+        mobile: String(formData.get('mobile') ?? '').trim(),
+        email: String(formData.get('email') ?? '').trim(),
+        organisation: String(formData.get('organisation') ?? '').trim(),
+        designation: String(formData.get('designation') ?? '').trim() || undefined,
+        city: String(formData.get('city') ?? '').trim(),
+        state: String(formData.get('state') ?? '').trim(),
+        category: String(formData.get('category') ?? '').trim(),
+        offering: String(formData.get('offering') ?? '').trim(),
+        requirements: String(formData.get('requirements') ?? '').trim(),
+        consent,
+        source_path: location.pathname,
+      })
 
-    setSubmittedId(record.id)
-    event.currentTarget.reset()
+      setSubmittedId(record.public_id)
+      form.reset()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not submit enquiry')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if (submittedId) {
@@ -135,8 +144,8 @@ export function EnquiryForm({
 
       {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
 
-      <Button type="submit" className="mt-5">
-        {submitLabel}
+      <Button type="submit" className="mt-5" disabled={submitting}>
+        {submitting ? 'Submitting…' : submitLabel}
       </Button>
     </form>
   )

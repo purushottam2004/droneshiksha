@@ -30,6 +30,10 @@ import { ServicesPage } from './pages/ServicesPage'
 import { ShopPage } from './pages/ShopPage'
 import { SportsPage } from './pages/SportsPage'
 import { TrainingPage } from './pages/TrainingPage'
+import { AdminAuthLayout } from './pages/admin/AdminAuthLayout'
+import { AdminEnquiriesPage } from './pages/admin/AdminEnquiriesPage'
+import { AdminLoginPage } from './pages/admin/AdminLoginPage'
+import { AdminProtectedRoute } from './pages/admin/AdminProtectedRoute'
 
 export default function App() {
   return (
@@ -64,6 +68,13 @@ export default function App() {
             <Route path="/legal/cancellation" element={<CancellationPage />} />
             <Route path="/legal/warranty" element={<WarrantyPage />} />
             <Route path="*" element={<NotFoundPage />} />
+          </Route>
+
+          <Route element={<AdminAuthLayout />}>
+            <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route element={<AdminProtectedRoute />}>
+              <Route path="/admin" element={<AdminEnquiriesPage />} />
+            </Route>
           </Route>
         </Routes>
       </BrowserRouter>
