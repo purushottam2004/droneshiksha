@@ -3,7 +3,7 @@ export const site = {
   tagline: '360° Drone & Intelligent Aerial Solutions',
   heroHeadline: 'Empowering the Future with 360° Drone Solutions',
   heroSupport:
-    'From drone education, advanced manufacturing and AI-powered customised solutions to aerial services, institutional excellence and competitive drone sports.',
+    'Academic training, Centres of Excellence & drone labs, drone soccer arenas, product platforms and aerial services — under one brand across India.',
   coverage: 'Pan-India · Headquartered in Pune, Maharashtra',
   contact: {
     phoneLabel: 'To be provided',
@@ -27,13 +27,12 @@ export const site = {
 } as const
 
 export const enquiryCategories = [
-  'Drone Training & Education',
-  'Drone Manufacturing & AI Solutions',
-  'Drone Services & Data Analytics',
-  'Institutional Solutions & CoE',
-  'Drone Sports & Experiential Learning',
+  'Academic Training',
+  'Centre of Excellence & Drone Lab Setup',
+  'Drone Soccer Arena',
+  'Our Product Offerings',
+  'Drone Services',
   'Drone Soccer Product Purchase',
-  'Drone Soccer Arena Setup',
   'Bulk Product Orders',
   'Business Partnership',
   'Other',

@@ -3,21 +3,28 @@ import { ButtonLink, SectionHeading, VisualPanel } from '../components/ui'
 import { courses } from '../data/courses'
 import { galleryItems, industries, whyChoose } from '../data/industries'
 import { products } from '../data/products'
+import { services } from '../data/services'
 import { site } from '../data/site'
 import { verticals } from '../data/verticals'
 
+const productOfferingOrder = [
+  'agricultural-drone',
+  'survey-grade-drone',
+  'surveillance-drone',
+  'fpv-racing-drone',
+  'warehouse-management-drone',
+  'crowd-monitoring-multipurpose-drone',
+]
+
 export function HomePage() {
   const featuredCourses = courses.filter((c) => c.featured).slice(0, 5)
-  const featuredDrones = products.filter(
-    (p) =>
-      p.featured &&
-      ['Industrial Platforms', 'FPV & Racing'].includes(p.category),
-  )
-  const sportsProducts = products.filter((p) =>
-    ['Drone Soccer', 'Arenas & Infrastructure', 'FPV & Racing', 'Accessories & Spares'].includes(
-      p.category,
-    ),
-  ).slice(0, 5)
+  const featuredDrones = productOfferingOrder
+    .map((slug) => products.find((p) => p.slug === slug))
+    .filter((p): p is (typeof products)[number] => Boolean(p))
+  const sportsProducts = products
+    .filter((p) => ['Drone Soccer', 'Arenas & Infrastructure'].includes(p.category))
+    .slice(0, 5)
+  const coeVertical = verticals.find((v) => v.id === 'institutional')!
 
   return (
     <>
@@ -55,7 +62,7 @@ export function HomePage() {
           <SectionHeading
             eyebrow="Five core verticals"
             title="360° drone capability under one brand"
-            description="Explore each business vertical — from classrooms and factories to survey sites, campuses and competitive arenas."
+            description="Academic training, CoE & drone labs, drone soccer arenas, product platforms and aerial services — in that order of focus."
           />
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
             {verticals.map((vertical) => (
@@ -89,11 +96,11 @@ export function HomePage() {
               light
               eyebrow="About"
               title="DroneShiksha Technologies"
-              description="An end-to-end drone technology company delivering education, manufacturing, AI-enabled customisation, aerial services, institutional excellence and drone sports across India."
+              description="An end-to-end drone technology company delivering academic training, CoE & lab setup, drone soccer arenas, product platforms and aerial services across India."
             />
             <ul className="space-y-3 text-sm text-white/75">
-              <li><strong className="text-cyan">Vision:</strong> Make intelligent aerial capability accessible across education, industry and public programmes.</li>
-              <li><strong className="text-cyan">Mission:</strong> Deliver reliable 360° drone solutions — train talent, build platforms, execute missions and energise sports.</li>
+              <li><strong className="text-cyan">Vision:</strong> Make intelligent aerial capability accessible across education, institutions, industry and public programmes.</li>
+              <li><strong className="text-cyan">Mission:</strong> Train talent, build campus capability, equip arenas, deliver platforms and execute missions.</li>
             </ul>
             <ButtonLink to="/about" variant="secondary" className="mt-8">
               Learn more
@@ -111,9 +118,9 @@ export function HomePage() {
       <section className="bg-white py-16 md:py-20">
         <div className="container-ds">
           <SectionHeading
-            eyebrow="Featured training"
-            title="Courses that launch careers and campus programmes"
-            description="From DGCA pathways to STEM workshops — register interest for upcoming batches."
+            eyebrow="1 · Academic training"
+            title="DGCA, skill enhancement and workshops"
+            description="DGCA Training for Small & Medium class, non-DGCA skill programmes (Building & MRO, cinematography, agriculture, survey/GIS, FPV) and drone workshops."
           />
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {featuredCourses.map((course) => (
@@ -140,11 +147,61 @@ export function HomePage() {
       </section>
 
       <section className="bg-mist/50 py-16 md:py-20">
+        <div className="container-ds grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              eyebrow="2 · CoE & drone labs"
+              title={coeVertical.title}
+              description={coeVertical.description}
+            />
+            <ul className="space-y-2 text-sm text-muted">
+              {coeVertical.offerings.slice(0, 5).map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+            <ButtonLink to="/solutions/institutional" className="mt-8">
+              Explore CoE & lab setup
+            </ButtonLink>
+          </div>
+          <VisualPanel
+            label={coeVertical.shortTitle}
+            tone={coeVertical.accent}
+            imageSrc={coeVertical.image}
+            className="min-h-72"
+          />
+        </div>
+      </section>
+
+      <section className="bg-white py-16 md:py-20">
         <div className="container-ds">
           <SectionHeading
-            eyebrow="Manufacturing & AI"
-            title="Featured drones & intelligent solutions"
-            description="Surveillance, survey, agriculture, inspection, logistics and AI-integrated platforms — plus custom development."
+            eyebrow="3 · Drone soccer arena"
+            title="Compete, train and commission arenas"
+            description="Drone soccer arenas, balls, kits and turnkey experiential programmes for campuses and sports venues."
+          />
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {sportsProducts.map((product) => (
+              <Link key={product.id} to={`/shop/${product.slug}`} className="border border-mist p-4 hover:border-cyan">
+                <h3 className="font-display font-bold text-navy">{product.name}</h3>
+                <p className="mt-2 text-sm text-muted">{product.priceLabel}</p>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink to="/solutions/sports">Explore drone soccer</ButtonLink>
+            <ButtonLink to="/quote" variant="secondary" className="!border-electric/30 !text-electric">
+              Request arena setup
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-mist/50 py-16 md:py-20">
+        <div className="container-ds">
+          <SectionHeading
+            eyebrow="4 · Product offerings"
+            title="Platforms for every mission type"
+            description="Agricultural, survey (RGB, thermal, LiDAR, multispectral), surveillance, FPV, warehouse management, and crowd monitoring & multipurpose drones."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {featuredDrones.map((product) => (
@@ -170,24 +227,25 @@ export function HomePage() {
       <section className="bg-white py-16 md:py-20">
         <div className="container-ds">
           <SectionHeading
-            eyebrow="Drone sports"
-            title="Compete, train and equip"
-            description="Soccer balls, arenas, team kits, FPV racers and accessories — buy online or request arena setup."
+            eyebrow="5 · Services"
+            title="Survey, processing, spraying and inspection"
+            description="Mining, infrastructure, railway, roads and agricultural surveys; data processing & reports; agricultural spraying; tower-line and solar inspection."
           />
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {sportsProducts.map((product) => (
-              <Link key={product.id} to={`/shop/${product.slug}`} className="border border-mist p-4 hover:border-cyan">
-                <h3 className="font-display font-bold text-navy">{product.name}</h3>
-                <p className="mt-2 text-sm text-muted">{product.priceLabel}</p>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {services.map((service) => (
+              <Link
+                key={service.id}
+                to={`/solutions/services/${service.slug}`}
+                className="border border-mist p-5 transition hover:border-electric/40"
+              >
+                <h3 className="font-display text-lg font-bold text-navy">{service.title}</h3>
+                <p className="mt-2 text-sm text-muted">{service.summary}</p>
               </Link>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink to="/shop">Shop now</ButtonLink>
-            <ButtonLink to="/quote" variant="secondary" className="!border-electric/30 !text-electric">
-              Request arena setup
-            </ButtonLink>
-          </div>
+          <ButtonLink to="/solutions/services" className="mt-8">
+            Explore services
+          </ButtonLink>
         </div>
       </section>
 

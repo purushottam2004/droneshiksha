@@ -30,7 +30,7 @@ export function BatchesPage() {
       <section className="bg-mist/40 py-16">
         <div className="container-ds max-w-3xl">
           <EnquiryForm
-            defaultCategory="Drone Training & Education"
+            defaultCategory="Academic Training"
             title="Register interest for a batch"
             submitLabel="Register interest"
           />

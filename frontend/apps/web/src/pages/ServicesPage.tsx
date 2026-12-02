@@ -7,15 +7,15 @@ export function ServicesPage() {
   return (
     <>
       <PageHero
-        title="Drone Services & Data Analytics"
-        description="Surveying, mapping, inspection, agriculture, surveillance and GIS processing — project enquiries welcome nationwide."
+        title="Drone Services"
+        description="Survey (mining, infrastructure, railway, roads, agriculture), data processing & reports, agricultural spraying, and tower-line / solar inspection."
         imageSrc="/images/vertical-services.jpg"
         actions={<ButtonLink to="/quote">Request a Quote</ButtonLink>}
       />
 
       <section className="py-16">
         <div className="container-ds">
-          <SectionHeading eyebrow="Services" title="Mission-ready aerial programmes" />
+          <SectionHeading eyebrow="Services" title="Four operational service pillars" />
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <Link
@@ -35,7 +35,7 @@ export function ServicesPage() {
       <section className="bg-mist/40 py-16">
         <div className="container-ds max-w-3xl">
           <EnquiryForm
-            defaultCategory="Drone Services & Data Analytics"
+            defaultCategory="Drone Services"
             title="Service project enquiry"
             submitLabel="Request a Quote"
           />

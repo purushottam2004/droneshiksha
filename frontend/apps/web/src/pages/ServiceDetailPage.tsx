@@ -29,7 +29,7 @@ export function ServiceDetailPage() {
             </p>
           </div>
           <EnquiryForm
-            defaultCategory="Drone Services & Data Analytics"
+            defaultCategory="Drone Services"
             defaultOffering={service.title}
             title="Request a quote for this service"
             submitLabel="Request a Quote"

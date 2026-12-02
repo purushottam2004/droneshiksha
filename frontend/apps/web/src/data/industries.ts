@@ -152,28 +152,28 @@ export const galleryItems = [
 export const batches = [
   {
     id: 'b1',
-    course: 'DGCA Remote Pilot Certification (RPC) Training',
+    course: 'DGCA Training for Small & Medium Class',
     location: 'Pune, Maharashtra',
     schedule: 'Upcoming — dates to be announced',
     seats: 'Limited seats',
   },
   {
     id: 'b2',
-    course: 'GIS & Drone Data Processing',
+    course: 'Survey, GIS & Drone Data Processing',
     location: 'Pune, Maharashtra',
     schedule: 'Upcoming — dates to be announced',
     seats: 'Open for interest registration',
   },
   {
     id: 'b3',
-    course: 'School-Level Drone & STEM Workshops',
+    course: 'Drone Workshops',
     location: 'On-campus / Pune',
     schedule: 'Scheduled on institutional request',
     seats: 'Group bookings',
   },
   {
     id: 'b4',
-    course: 'Drone Building Courses',
+    course: 'Drone Building & MRO (Basic & Advance)',
     location: 'Pune training centre',
     schedule: 'Weekend batches — dates to be announced',
     seats: 'Limited seats',

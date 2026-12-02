@@ -71,7 +71,7 @@ export function CourseDetailPage() {
             </div>
           </div>
           <EnquiryForm
-            defaultCategory="Drone Training & Education"
+            defaultCategory="Academic Training"
             defaultOffering={course.title}
             title="Enquire about this course"
             submitLabel="Enquire now"

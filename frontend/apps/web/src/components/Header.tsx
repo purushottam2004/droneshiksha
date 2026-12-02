@@ -4,11 +4,11 @@ import { useCart } from '../context/useCart'
 import { ButtonLink } from './ui'
 
 const solutionLinks = [
-  { to: '/solutions/training', label: 'Drone Training & Education' },
-  { to: '/solutions/manufacturing', label: 'Drone Manufacturing & AI Solutions' },
-  { to: '/solutions/services', label: 'Drone Services & Data Analytics' },
-  { to: '/solutions/institutional', label: 'Institutional Solutions & CoE' },
-  { to: '/solutions/sports', label: 'Drone Sports & Experiential Learning' },
+  { to: '/solutions/training', label: 'Academic Training' },
+  { to: '/solutions/institutional', label: 'Centre of Excellence & Drone Lab Setup' },
+  { to: '/solutions/sports', label: 'Drone Soccer Arena' },
+  { to: '/solutions/manufacturing', label: 'Our Product Offerings' },
+  { to: '/solutions/services', label: 'Drone Services' },
 ]
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>

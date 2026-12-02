@@ -19,7 +19,7 @@ export function AboutPage() {
             <SectionHeading
               eyebrow="Company overview"
               title="End-to-end aerial capability"
-              description={`${site.name} operates across five verticals: training & education; manufacturing, AI & customised solutions; services & data analytics; institutional solutions & CoE; and drone sports & experiential learning.`}
+              description={`${site.name} operates across five verticals in this order: academic training; Centre of Excellence & drone lab setup; drone soccer arena; product offerings; and drone services.`}
             />
             <p className="text-muted leading-relaxed">
               Initial operations are centred in Maharashtra with Pan-India coverage. Leadership profiles,

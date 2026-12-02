@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom'
 import { EnquiryForm } from '../components/EnquiryForm'
 import { ButtonLink, PageHero, SectionHeading } from '../components/ui'
-import { courses } from '../data/courses'
+import { courseGroupLabels, courses, type CourseGroup } from '../data/courses'
 import { batches } from '../data/industries'
+
+const groupOrder: CourseGroup[] = ['dgca', 'non-dgca', 'workshops']
 
 export function TrainingPage() {
   return (
     <>
       <PageHero
-        title="Drone Training & Education"
-        description="DGCA RPC pathways, specialised industry courses, GIS processing and school STEM workshops — designed for admissions and institutional programmes."
+        title="Academic Training"
+        description="DGCA Training for Small & Medium class, non-DGCA skill-enhancement programmes, FPV training and hands-on drone workshops."
         imageSrc="/images/vertical-training.jpg"
         actions={
           <>
@@ -22,27 +24,39 @@ export function TrainingPage() {
       />
 
       <section className="py-16">
-        <div className="container-ds">
-          <SectionHeading
-            eyebrow="Courses"
-            title="Programmes that build operational drone talent"
-          />
-          <div className="grid gap-4 md:grid-cols-2">
-            {courses.map((course) => (
-              <Link
-                key={course.id}
-                to={`/solutions/training/${course.slug}`}
-                className="border border-mist p-5 transition hover:border-electric/40"
-              >
-                <h3 className="font-display text-xl font-bold text-navy">{course.title}</h3>
-                <p className="mt-2 text-sm text-muted">{course.summary}</p>
-                <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold tracking-wide text-electric uppercase">
-                  <span>{course.duration}</span>
-                  <span>{course.fees}</span>
+        <div className="container-ds space-y-14">
+          {groupOrder.map((group) => {
+            const groupCourses = courses.filter((course) => course.group === group)
+            return (
+              <div key={group}>
+                <SectionHeading
+                  eyebrow={group === 'dgca' ? 'Certification' : group === 'non-dgca' ? 'Skill enhancement' : 'Workshops'}
+                  title={courseGroupLabels[group]}
+                  description={
+                    group === 'non-dgca'
+                      ? 'Drone Building & MRO (Basic & Advance), Aerial Cinematography, Drones in Agriculture, Survey / GIS & Data Processing, and FPV Training.'
+                      : undefined
+                  }
+                />
+                <div className="grid gap-4 md:grid-cols-2">
+                  {groupCourses.map((course) => (
+                    <Link
+                      key={course.id}
+                      to={`/solutions/training/${course.slug}`}
+                      className="border border-mist p-5 transition hover:border-electric/40"
+                    >
+                      <h3 className="font-display text-xl font-bold text-navy">{course.title}</h3>
+                      <p className="mt-2 text-sm text-muted">{course.summary}</p>
+                      <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold tracking-wide text-electric uppercase">
+                        <span>{course.duration}</span>
+                        <span>{course.fees}</span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-              </Link>
-            ))}
-          </div>
+              </div>
+            )
+          })}
         </div>
       </section>
 
@@ -77,7 +91,7 @@ export function TrainingPage() {
       <section className="py-16">
         <div className="container-ds max-w-3xl">
           <EnquiryForm
-            defaultCategory="Drone Training & Education"
+            defaultCategory="Academic Training"
             title="Training admission enquiry"
             submitLabel="Enquire now"
           />

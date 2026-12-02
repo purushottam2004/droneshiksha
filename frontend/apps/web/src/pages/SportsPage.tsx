@@ -11,14 +11,14 @@ export function SportsPage() {
   return (
     <>
       <PageHero
-        title="Drone Sports & Experiential Learning"
-        description="Drone soccer, arenas, FPV racing, tournaments, campus events and turnkey sports infrastructure."
+        title="Drone Soccer Arena"
+        description="Arena installation, drone soccer balls and kits, training, tournaments and turnkey experiential programmes for campuses and sports venues."
         imageSrc="/images/vertical-sports.jpg"
         actions={
           <>
             <ButtonLink to="/shop">Shop now</ButtonLink>
             <ButtonLink to="/quote" variant="ghost">
-              Book an event
+              Request arena setup
             </ButtonLink>
           </>
         }
@@ -78,7 +78,7 @@ export function SportsPage() {
       <section className="py-16">
         <div className="container-ds max-w-3xl">
           <EnquiryForm
-            defaultCategory="Drone Sports & Experiential Learning"
+            defaultCategory="Drone Soccer Arena"
             title="Sports / arena / event enquiry"
             submitLabel="Book an event"
           />

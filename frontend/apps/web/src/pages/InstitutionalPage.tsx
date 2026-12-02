@@ -7,8 +7,8 @@ export function InstitutionalPage() {
   return (
     <>
       <PageHero
-        title="Institutional Solutions & Centre of Excellence"
-        description="Drone labs, CoEs, STEM education, academic collaborations and proposal-led campus programmes."
+        title="Centre of Excellence & Drone Lab Setup"
+        description="Turnkey Centres of Excellence, drone technology labs, STEM labs, simulators and campus capability programmes."
         imageSrc="/images/vertical-institutional.jpg"
         actions={<ButtonLink to="/quote">Request a Proposal</ButtonLink>}
       />
@@ -32,7 +32,7 @@ export function InstitutionalPage() {
       <section className="bg-mist/40 py-16">
         <div className="container-ds max-w-3xl">
           <EnquiryForm
-            defaultCategory="Institutional Solutions & CoE"
+            defaultCategory="Centre of Excellence & Drone Lab Setup"
             title="Institutional partnership enquiry"
             submitLabel="Request a Proposal"
           />

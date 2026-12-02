@@ -12,7 +12,7 @@ export function ManufacturingPage() {
   return (
     <>
       <PageHero
-        title="Drone Manufacturing & AI Solutions"
+        title="Our Product Offerings"
         description={vertical.description}
         imageSrc={vertical.image}
         actions={
@@ -27,7 +27,7 @@ export function ManufacturingPage() {
 
       <section className="py-16">
         <div className="container-ds">
-          <SectionHeading eyebrow="Categories" title="Platforms across mission types" />
+          <SectionHeading eyebrow="Catalogue" title="Core product platforms" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {vertical.offerings.map((item) => (
               <div key={item} className="border border-mist px-4 py-4 text-sm font-medium text-navy">
@@ -77,8 +77,8 @@ export function ManufacturingPage() {
       <section className="bg-mist/40 py-16">
         <div className="container-ds max-w-3xl">
           <EnquiryForm
-            defaultCategory="Drone Manufacturing & AI Solutions"
-            title="Custom manufacturing / AI enquiry"
+            defaultCategory="Our Product Offerings"
+            title="Product / platform enquiry"
             submitLabel="Discuss your requirements"
           />
         </div>

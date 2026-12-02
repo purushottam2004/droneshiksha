@@ -92,9 +92,9 @@ export function ProductDetailPage() {
           <div className="container-ds mt-14 max-w-3xl">
             <EnquiryForm
               defaultCategory={
-                product.category.includes('Soccer') || product.category.includes('Arena') || product.category.includes('FPV')
+                product.category.includes('Soccer') || product.category.includes('Arena')
                   ? 'Drone Soccer Product Purchase'
-                  : 'Drone Manufacturing & AI Solutions'
+                  : 'Our Product Offerings'
               }
               defaultOffering={product.name}
               title={`Enquiry — ${product.name}`}

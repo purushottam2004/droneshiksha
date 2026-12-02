@@ -25,7 +25,7 @@ export function InstitutionalDetailPage() {
             <Block title="Benefits to students and institutions" items={solution.benefits} />
           </div>
           <EnquiryForm
-            defaultCategory="Institutional Solutions & CoE"
+            defaultCategory="Centre of Excellence & Drone Lab Setup"
             defaultOffering={solution.title}
             title="Request a proposal"
             submitLabel="Request a Proposal"
