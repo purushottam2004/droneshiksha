@@ -9,6 +9,7 @@ export function AboutPage() {
       <PageHero
         title="About DroneShiksha Technologies"
         description="A comprehensive drone technology company — not only a training institute or product retailer — delivering 360° intelligent aerial solutions across India."
+        imageSrc="/images/home-hero.jpg"
         actions={<ButtonLink to="/quote">Get a Quote</ButtonLink>}
       />
 
@@ -25,7 +26,11 @@ export function AboutPage() {
               registration details and certifications will be published once business inputs are confirmed.
             </p>
           </div>
-          <VisualPanel label="Aerospace technology brand" className="min-h-72" />
+          <VisualPanel
+            label="Aerospace technology brand"
+            imageSrc="/images/vertical-manufacturing.jpg"
+            className="min-h-72"
+          />
         </div>
       </section>
 

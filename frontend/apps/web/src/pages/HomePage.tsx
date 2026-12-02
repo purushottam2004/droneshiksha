@@ -21,22 +21,14 @@ export function HomePage() {
 
   return (
     <>
-      <section className="grid-atmosphere relative min-h-[92svh] overflow-hidden text-white">
+      <section className="relative min-h-[92svh] overflow-hidden text-white">
+        <img
+          src="/images/home-hero.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/78 to-navy/40" />
         <div className="scanlines pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-full md:w-1/2">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,rgba(0,212,255,0.25),transparent_55%)]" />
-          <div className="absolute top-1/4 right-[12%] h-64 w-64 rounded-full border border-cyan/20 animate-pulse-glow" />
-          <div className="absolute top-[28%] right-[18%] animate-float">
-            <svg viewBox="0 0 120 120" className="h-40 w-40 text-cyan/70 md:h-52 md:w-52" aria-hidden>
-              <circle cx="60" cy="60" r="8" fill="currentColor" />
-              <path d="M60 20v22M60 78v22M20 60h22M78 60h22" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              <circle cx="28" cy="28" r="8" stroke="currentColor" strokeWidth="3" fill="none" />
-              <circle cx="92" cy="28" r="8" stroke="currentColor" strokeWidth="3" fill="none" />
-              <circle cx="28" cy="92" r="8" stroke="currentColor" strokeWidth="3" fill="none" />
-              <circle cx="92" cy="92" r="8" stroke="currentColor" strokeWidth="3" fill="none" />
-            </svg>
-          </div>
-        </div>
 
         <div className="container-ds relative flex min-h-[92svh] flex-col justify-center py-20">
           <p className="animate-rise mb-4 font-display text-sm font-semibold tracking-[0.28em] text-cyan uppercase md:text-base">
@@ -73,7 +65,12 @@ export function HomePage() {
                 className="group flex flex-col border-t-2 bg-mist/40 p-5 transition hover:-translate-y-1 hover:bg-mist"
                 style={{ borderColor: vertical.accent }}
               >
-                <VisualPanel label={vertical.shortTitle} tone={vertical.accent} className="mb-4 min-h-28" />
+                <VisualPanel
+                  label={vertical.shortTitle}
+                  tone={vertical.accent}
+                  imageSrc={vertical.image}
+                  className="mb-4 min-h-36"
+                />
                 <h3 className="font-display text-lg font-bold text-navy group-hover:text-electric">
                   {vertical.title}
                 </h3>
@@ -102,7 +99,12 @@ export function HomePage() {
               Learn more
             </ButtonLink>
           </div>
-          <VisualPanel label="End-to-end aerial technology" tone="#007BFF" className="min-h-72" />
+          <VisualPanel
+            label="End-to-end aerial technology"
+            tone="#007BFF"
+            imageSrc="/images/vertical-services.jpg"
+            className="min-h-72"
+          />
         </div>
       </section>
 

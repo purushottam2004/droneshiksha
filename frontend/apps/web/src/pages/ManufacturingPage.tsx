@@ -14,6 +14,7 @@ export function ManufacturingPage() {
       <PageHero
         title="Drone Manufacturing & AI Solutions"
         description={vertical.description}
+        imageSrc={vertical.image}
         actions={
           <>
             <ButtonLink to="/quote">Discuss your requirements</ButtonLink>

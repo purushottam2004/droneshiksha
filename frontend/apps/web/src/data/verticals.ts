@@ -7,6 +7,8 @@ export type Vertical = {
   description: string
   href: string
   accent: string
+  /** Public path under /images for vertical card + solution hero */
+  image: string
   offerings: string[]
 }
 
@@ -22,6 +24,7 @@ export const verticals: Vertical[] = [
       'Industry-oriented drone education spanning certification, building, cinematography, agriculture, disaster management, GIS processing and school-level STEM programmes.',
     href: '/solutions/training',
     accent: '#007BFF',
+    image: '/images/vertical-training.jpg',
     offerings: [
       'DGCA Remote Pilot Certification (RPC) Training',
       'Drone Building Courses',
@@ -44,6 +47,7 @@ export const verticals: Vertical[] = [
       'End-to-end drone design, development and manufacturing with AI capabilities tailored to customer requirements and technical feasibility.',
     href: '/solutions/manufacturing',
     accent: '#00D4FF',
+    image: '/images/vertical-manufacturing.jpg',
     offerings: [
       'Surveillance Drones',
       'Survey-Grade Drones',
@@ -71,6 +75,7 @@ export const verticals: Vertical[] = [
       'Project-ready aerial services with actionable deliverables across land, infrastructure, energy, agriculture and security use cases.',
     href: '/solutions/services',
     accent: '#3D8BFF',
+    image: '/images/vertical-services.jpg',
     offerings: [
       'Drone Surveying & Mapping',
       'GIS & Drone Data Processing',
@@ -102,6 +107,7 @@ export const verticals: Vertical[] = [
       'Turnkey institutional infrastructure and curriculum-aligned programmes that build lasting drone capability on campus.',
     href: '/solutions/institutional',
     accent: '#5AC8FA',
+    image: '/images/vertical-institutional.jpg',
     offerings: [
       'Drone Centre of Excellence (CoE)',
       'Drone Technology Lab Setup',
@@ -128,6 +134,7 @@ export const verticals: Vertical[] = [
       'Competitive and recreational drone sports — from soccer balls and arenas to racing tracks, training and turnkey event delivery.',
     href: '/solutions/sports',
     accent: '#00B4E4',
+    image: '/images/vertical-sports.jpg',
     offerings: [
       'Drone Soccer Balls, Kits & Arenas',
       'Arena Installation & Commissioning',

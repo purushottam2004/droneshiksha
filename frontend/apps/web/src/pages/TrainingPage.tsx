@@ -10,6 +10,7 @@ export function TrainingPage() {
       <PageHero
         title="Drone Training & Education"
         description="DGCA RPC pathways, specialised industry courses, GIS processing and school STEM workshops — designed for admissions and institutional programmes."
+        imageSrc="/images/vertical-training.jpg"
         actions={
           <>
             <ButtonLink to="/batches">Register interest</ButtonLink>

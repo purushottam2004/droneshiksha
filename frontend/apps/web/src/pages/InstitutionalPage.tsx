@@ -9,6 +9,7 @@ export function InstitutionalPage() {
       <PageHero
         title="Institutional Solutions & Centre of Excellence"
         description="Drone labs, CoEs, STEM education, academic collaborations and proposal-led campus programmes."
+        imageSrc="/images/vertical-institutional.jpg"
         actions={<ButtonLink to="/quote">Request a Proposal</ButtonLink>}
       />
       <section className="py-16">

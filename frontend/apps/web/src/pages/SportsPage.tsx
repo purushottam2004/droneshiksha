@@ -13,6 +13,7 @@ export function SportsPage() {
       <PageHero
         title="Drone Sports & Experiential Learning"
         description="Drone soccer, arenas, FPV racing, tournaments, campus events and turnkey sports infrastructure."
+        imageSrc="/images/vertical-sports.jpg"
         actions={
           <>
             <ButtonLink to="/shop">Shop now</ButtonLink>

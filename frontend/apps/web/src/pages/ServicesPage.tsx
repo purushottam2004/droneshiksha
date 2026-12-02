@@ -9,6 +9,7 @@ export function ServicesPage() {
       <PageHero
         title="Drone Services & Data Analytics"
         description="Surveying, mapping, inspection, agriculture, surveillance and GIS processing — project enquiries welcome nationwide."
+        imageSrc="/images/vertical-services.jpg"
         actions={<ButtonLink to="/quote">Request a Quote</ButtonLink>}
       />
 
