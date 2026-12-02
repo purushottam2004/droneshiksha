@@ -1,8 +1,11 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { requireAdmin } from './_lib/adminAuth'
-import { listEnquiries, normalizeEnquiryCreate, saveEnquiry } from './_lib/enquiriesStore'
+import { requireAdmin } from './_lib/adminAuth.js'
+import {
+  listEnquiries,
+  normalizeEnquiryCreate,
+  saveEnquiry,
+} from './_lib/enquiriesStore.js'
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req, res) {
   try {
     if (req.method === 'POST') {
       const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body ?? {})

@@ -1,11 +1,10 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node'
 import {
   adminPasswordConfigured,
   createAdminSessionCookie,
   verifyAdminPassword,
-} from '../_lib/adminAuth'
+} from '../_lib/adminAuth.js'
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ detail: 'Method not allowed' })

@@ -1,10 +1,9 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
-import type { VercelRequest, VercelResponse } from '@vercel/node'
 
 const COOKIE_NAME = 'ds_admin'
 const MAX_AGE_SECONDS = 60 * 60 * 12
 
-function sessionSecret(): string {
+function sessionSecret() {
   const secret = process.env.ADMIN_SESSION_SECRET?.trim()
   if (!secret) {
     throw new Error('ADMIN_SESSION_SECRET is not configured')
@@ -12,28 +11,28 @@ function sessionSecret(): string {
   return secret
 }
 
-function sign(payload: string): string {
+function sign(payload) {
   return createHmac('sha256', sessionSecret()).update(payload).digest('base64url')
 }
 
-function safeEqual(a: string, b: string): boolean {
+function safeEqual(a, b) {
   const left = Buffer.from(a)
   const right = Buffer.from(b)
   if (left.length !== right.length) return false
   return timingSafeEqual(left, right)
 }
 
-export function adminPasswordConfigured(): boolean {
+export function adminPasswordConfigured() {
   return Boolean(process.env.ADMIN_PASSWORD?.trim())
 }
 
-export function verifyAdminPassword(password: string): boolean {
+export function verifyAdminPassword(password) {
   const expected = process.env.ADMIN_PASSWORD?.trim() ?? ''
   if (!expected || !password) return false
   return safeEqual(password, expected)
 }
 
-export function createAdminSessionCookie(): string {
+export function createAdminSessionCookie() {
   const exp = Math.floor(Date.now() / 1000) + MAX_AGE_SECONDS
   const payload = `admin:${exp}`
   const value = `${payload}.${sign(payload)}`
@@ -41,12 +40,12 @@ export function createAdminSessionCookie(): string {
   return `${COOKIE_NAME}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${MAX_AGE_SECONDS}${secure}`
 }
 
-export function clearAdminSessionCookie(): string {
+export function clearAdminSessionCookie() {
   const secure = process.env.NODE_ENV === 'production' ? '; Secure' : ''
   return `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`
 }
 
-function readCookie(req: VercelRequest, name: string): string | null {
+function readCookie(req, name) {
   const raw = req.headers.cookie
   if (!raw) return null
   for (const part of raw.split(';')) {
@@ -56,7 +55,7 @@ function readCookie(req: VercelRequest, name: string): string | null {
   return null
 }
 
-export function isAdminAuthenticated(req: VercelRequest): boolean {
+export function isAdminAuthenticated(req) {
   try {
     const token = readCookie(req, COOKIE_NAME)
     if (!token) return false
@@ -74,7 +73,7 @@ export function isAdminAuthenticated(req: VercelRequest): boolean {
   }
 }
 
-export function requireAdmin(req: VercelRequest, res: VercelResponse): boolean {
+export function requireAdmin(req, res) {
   if (isAdminAuthenticated(req)) return true
   res.status(401).json({ detail: 'Admin authentication required' })
   return false
