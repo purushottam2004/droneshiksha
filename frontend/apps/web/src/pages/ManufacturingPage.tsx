@@ -2,12 +2,17 @@ import { Link } from 'react-router-dom'
 import { EnquiryForm } from '../components/EnquiryForm'
 import { ButtonLink, PageHero, SectionHeading, VisualPanel } from '../components/ui'
 import { aiCapabilities } from '../data/industries'
-import { products } from '../data/products'
+import { getProductOfferings, products } from '../data/products'
 import { verticals } from '../data/verticals'
 
 export function ManufacturingPage() {
   const vertical = verticals.find((v) => v.id === 'manufacturing')!
-  const catalogue = products.filter((p) => p.category === 'Industrial Platforms' || p.slug.includes('fpv') || p.slug.includes('custom'))
+  const offerings = getProductOfferings()
+  const otherCatalogue = products.filter(
+    (p) =>
+      (p.category === 'Industrial Platforms' || p.slug.includes('custom')) &&
+      !offerings.some((o) => o.id === p.id),
+  )
 
   return (
     <>
@@ -27,12 +32,31 @@ export function ManufacturingPage() {
 
       <section className="py-16">
         <div className="container-ds">
-          <SectionHeading eyebrow="Catalogue" title="Core product platforms" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {vertical.offerings.map((item) => (
-              <div key={item} className="border border-mist px-4 py-4 text-sm font-medium text-navy">
-                {item}
-              </div>
+          <SectionHeading
+            eyebrow="Core platforms"
+            title="Agricultural, survey, surveillance, warehouse, crowd & FPV"
+            description="Catalogue cards for each product line — request a quote for configurations and payloads."
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {offerings.map((product) => (
+              <Link
+                key={product.id}
+                to={`/shop/${product.slug}`}
+                className="overflow-hidden border border-mist bg-white transition hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <VisualPanel
+                  label={product.name}
+                  tone={product.imageTone}
+                  imageSrc={product.image}
+                  hideCaption
+                  className="aspect-square rounded-none min-h-0"
+                />
+                <div className="p-4">
+                  <h3 className="font-display font-bold text-navy">{product.name}</h3>
+                  <p className="mt-2 text-sm text-muted">{product.summary}</p>
+                  <p className="mt-3 text-sm font-semibold text-electric">{product.priceLabel}</p>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -56,23 +80,31 @@ export function ManufacturingPage() {
         </div>
       </section>
 
-      <section className="py-16">
-        <div className="container-ds">
-          <SectionHeading eyebrow="Featured platforms" title="Explore manufacturing catalogue entries" />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {catalogue.map((product) => (
-              <Link key={product.id} to={`/shop/${product.slug}`} className="overflow-hidden border border-mist">
-                <VisualPanel label={product.name} tone={product.imageTone} className="rounded-none" />
-                <div className="p-4">
-                  <h3 className="font-display font-bold text-navy">{product.name}</h3>
-                  <p className="mt-2 text-sm text-muted">{product.summary}</p>
-                  <p className="mt-3 text-sm font-semibold text-electric">{product.priceLabel}</p>
-                </div>
-              </Link>
-            ))}
+      {otherCatalogue.length > 0 ? (
+        <section className="py-16">
+          <div className="container-ds">
+            <SectionHeading eyebrow="Also available" title="Custom and specialised platforms" />
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {otherCatalogue.map((product) => (
+                <Link key={product.id} to={`/shop/${product.slug}`} className="overflow-hidden border border-mist">
+                  <VisualPanel
+                    label={product.name}
+                    tone={product.imageTone}
+                    imageSrc={product.image}
+                    hideCaption={Boolean(product.image)}
+                    className="rounded-none"
+                  />
+                  <div className="p-4">
+                    <h3 className="font-display font-bold text-navy">{product.name}</h3>
+                    <p className="mt-2 text-sm text-muted">{product.summary}</p>
+                    <p className="mt-3 text-sm font-semibold text-electric">{product.priceLabel}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section className="bg-mist/40 py-16">
         <div className="container-ds max-w-3xl">

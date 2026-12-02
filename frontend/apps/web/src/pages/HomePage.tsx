@@ -2,25 +2,14 @@ import { Link } from 'react-router-dom'
 import { ButtonLink, SectionHeading, VisualPanel } from '../components/ui'
 import { courses } from '../data/courses'
 import { galleryItems, industries, whyChoose } from '../data/industries'
-import { products } from '../data/products'
+import { getProductOfferings, products } from '../data/products'
 import { services } from '../data/services'
 import { site } from '../data/site'
 import { verticals } from '../data/verticals'
 
-const productOfferingOrder = [
-  'agricultural-drone',
-  'survey-grade-drone',
-  'surveillance-drone',
-  'fpv-racing-drone',
-  'warehouse-management-drone',
-  'crowd-monitoring-multipurpose-drone',
-]
-
 export function HomePage() {
   const featuredCourses = courses.filter((c) => c.featured).slice(0, 5)
-  const featuredDrones = productOfferingOrder
-    .map((slug) => products.find((p) => p.slug === slug))
-    .filter((p): p is (typeof products)[number] => Boolean(p))
+  const featuredDrones = getProductOfferings()
   const sportsProducts = products
     .filter((p) => ['Drone Soccer', 'Arenas & Infrastructure'].includes(p.category))
     .slice(0, 5)
@@ -210,7 +199,13 @@ export function HomePage() {
                 to={`/shop/${product.slug}`}
                 className="overflow-hidden bg-white transition hover:-translate-y-0.5 hover:shadow-lg"
               >
-                <VisualPanel label={product.name} tone={product.imageTone} className="rounded-none" />
+                <VisualPanel
+                  label={product.name}
+                  tone={product.imageTone}
+                  imageSrc={product.image}
+                  hideCaption
+                  className="aspect-square rounded-none min-h-0"
+                />
                 <div className="p-5">
                   <h3 className="font-display text-lg font-bold text-navy">{product.name}</h3>
                   <p className="mt-2 text-sm text-muted">{product.summary}</p>

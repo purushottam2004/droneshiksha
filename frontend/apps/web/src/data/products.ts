@@ -20,6 +20,8 @@ export type Product = {
   purchaseMethod: PurchaseMethod
   featured?: boolean
   imageTone: string
+  /** Optional catalogue / marketing card under public/images */
+  image?: string
 }
 
 export const productCategories = [
@@ -167,6 +169,7 @@ export const products: Product[] = [
     purchaseMethod: 'buy-or-quote',
     featured: true,
     imageTone: '#007BFF',
+    image: '/images/products/fpv.jpg',
   },
   {
     id: 'industrial-custom',
@@ -229,6 +232,7 @@ export const products: Product[] = [
     purchaseMethod: 'quote',
     featured: true,
     imageTone: '#0E2A4A',
+    image: '/images/products/surveillance.jpg',
   },
   {
     id: 'survey-drone',
@@ -255,6 +259,7 @@ export const products: Product[] = [
     purchaseMethod: 'quote',
     featured: true,
     imageTone: '#123556',
+    image: '/images/products/survey.jpg',
   },
   {
     id: 'agri-drone',
@@ -272,6 +277,7 @@ export const products: Product[] = [
     purchaseMethod: 'quote',
     featured: true,
     imageTone: '#1B4D3E',
+    image: '/images/products/agriculture.jpg',
   },
   {
     id: 'warehouse-drone',
@@ -290,6 +296,7 @@ export const products: Product[] = [
     purchaseMethod: 'quote',
     featured: true,
     imageTone: '#1A365D',
+    image: '/images/products/warehouse.jpg',
   },
   {
     id: 'crowd-multipurpose',
@@ -308,8 +315,25 @@ export const products: Product[] = [
     purchaseMethod: 'quote',
     featured: true,
     imageTone: '#2C3E50',
+    image: '/images/products/crowd-monitoring.jpg',
   },
 ]
+
+/** Ordered catalogue for Our Product Offerings */
+export const productOfferingSlugs = [
+  'agricultural-drone',
+  'survey-grade-drone',
+  'surveillance-drone',
+  'warehouse-management-drone',
+  'crowd-monitoring-multipurpose-drone',
+  'fpv-racing-drone',
+] as const
+
+export function getProductOfferings() {
+  return productOfferingSlugs
+    .map((slug) => products.find((p) => p.slug === slug))
+    .filter((p): p is Product => Boolean(p))
+}
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug)

@@ -121,11 +121,14 @@ export function VisualPanel({
   tone = '#007BFF',
   className = '',
   imageSrc,
+  hideCaption = false,
 }: {
   label: string
   tone?: string
   className?: string
   imageSrc?: string
+  /** Hide overlay caption — use for full marketing cards that already include titles */
+  hideCaption?: boolean
 }) {
   return (
     <div
@@ -144,10 +147,14 @@ export function VisualPanel({
             alt={label}
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/25 to-transparent" />
-          <div className="absolute bottom-4 left-4 right-4">
-            <p className="font-display text-sm font-semibold tracking-wide text-white/95">{label}</p>
-          </div>
+          {hideCaption ? null : (
+            <>
+              <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/25 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4">
+                <p className="font-display text-sm font-semibold tracking-wide text-white/95">{label}</p>
+              </div>
+            </>
+          )}
         </>
       ) : (
         <>

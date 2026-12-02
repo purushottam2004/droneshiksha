@@ -26,7 +26,13 @@ export function ProductDetailPage() {
       <PageHero title={product.name} description={product.summary} />
       <section className="py-16">
         <div className="container-ds grid gap-10 lg:grid-cols-2">
-          <VisualPanel label={product.name} tone={product.imageTone} className="min-h-80" />
+          <VisualPanel
+            label={product.name}
+            tone={product.imageTone}
+            imageSrc={product.image}
+            hideCaption={Boolean(product.image)}
+            className={product.image ? 'aspect-square min-h-0' : 'min-h-80'}
+          />
           <div>
             <p className="text-xs font-semibold tracking-wide text-electric uppercase">{product.category}</p>
             <p className="mt-3 font-display text-3xl font-bold text-navy">{product.priceLabel}</p>

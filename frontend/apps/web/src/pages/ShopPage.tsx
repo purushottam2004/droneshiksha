@@ -60,7 +60,13 @@ export function ShopPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((product) => (
               <Link key={product.id} to={`/shop/${product.slug}`} className="overflow-hidden border border-mist bg-white">
-                <VisualPanel label={product.name} tone={product.imageTone} className="rounded-none" />
+                <VisualPanel
+                  label={product.name}
+                  tone={product.imageTone}
+                  imageSrc={product.image}
+                  hideCaption={Boolean(product.image)}
+                  className={product.image ? 'aspect-square rounded-none min-h-0' : 'rounded-none'}
+                />
                 <div className="p-5">
                   <p className="text-xs font-semibold tracking-wide text-electric uppercase">
                     {product.category}
