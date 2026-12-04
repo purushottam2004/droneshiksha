@@ -128,8 +128,12 @@ export function CourseVisual({
   if (image) {
     return (
       <div className={`relative overflow-hidden bg-navy ${className}`}>
-        <img src={image} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/55 via-transparent to-navy/10" />
+        <img
+          src={image}
+          alt=""
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent" />
       </div>
     )
   }

@@ -61,6 +61,15 @@ export function CourseDetailPage() {
                 </figure>
               </div>
             ) : null}
+            {course.image && !course.pathway ? (
+              <figure className="overflow-hidden border border-mist">
+                <img
+                  src={course.image}
+                  alt={`${course.title} training at DroneShiksha`}
+                  className="w-full object-cover"
+                />
+              </figure>
+            ) : null}
             <Block title="Eligibility" body={course.eligibility} />
             <Block title="Duration" body={course.duration} />
             <Block title="Fees" body={course.fees} />

@@ -106,6 +106,7 @@ export const courses: Course[] = [
     group: 'non-dgca',
     featured: true,
     icon: 'building',
+    image: '/images/courses/drone-building-mro.jpg',
   },
   {
     id: 'cinematography',
@@ -122,6 +123,7 @@ export const courses: Course[] = [
     group: 'non-dgca',
     featured: true,
     icon: 'cinema',
+    image: '/images/courses/aerial-cinematography.jpg',
   },
   {
     id: 'agriculture',
@@ -139,6 +141,7 @@ export const courses: Course[] = [
     group: 'non-dgca',
     featured: true,
     icon: 'agriculture',
+    image: '/images/courses/drones-in-agriculture.jpg',
   },
   {
     id: 'gis-data',
@@ -161,6 +164,7 @@ export const courses: Course[] = [
     group: 'non-dgca',
     featured: true,
     icon: 'gis',
+    image: '/images/courses/gis-drone-data-processing.jpg',
   },
   {
     id: 'drone-surveying',
@@ -183,6 +187,7 @@ export const courses: Course[] = [
     group: 'non-dgca',
     featured: true,
     icon: 'survey',
+    image: '/images/courses/drone-based-surveying.jpg',
   },
   {
     id: 'fpv-training',
