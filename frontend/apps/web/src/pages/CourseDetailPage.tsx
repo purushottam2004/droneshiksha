@@ -34,7 +34,7 @@ export function CourseDetailPage() {
         <div className="container-ds grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="space-y-8">
             <Block title="Course overview" body={course.overview} />
-            {course.image && course.pathway ? (
+            {course.pathway && course.pathwayImage ? (
               <div>
                 <h2 className="font-display text-2xl font-bold text-navy">How this course is delivered</h2>
                 <p className="mt-3 text-muted">
@@ -43,7 +43,7 @@ export function CourseDetailPage() {
                 </p>
                 <figure className="mt-5 overflow-hidden border border-mist">
                   <img
-                    src={course.image}
+                    src={course.pathwayImage}
                     alt={`${course.title} — classroom, simulation and practical drone flying`}
                     className="w-full object-cover"
                   />
@@ -61,7 +61,7 @@ export function CourseDetailPage() {
                 </figure>
               </div>
             ) : null}
-            {course.image && !course.pathway ? (
+            {course.image && !course.pathwayImage ? (
               <figure className="overflow-hidden border border-mist">
                 <img
                   src={course.image}

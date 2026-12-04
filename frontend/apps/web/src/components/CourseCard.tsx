@@ -6,18 +6,12 @@ export function CourseCard({
   course,
   compact = false,
   showFees = true,
-  showPathwayImage = false,
 }: {
   course: Course
   /** Tighter visual strip for dense grids */
   compact?: boolean
   showFees?: boolean
-  /** Use the full pathway composite on training listing cards */
-  showPathwayImage?: boolean
 }) {
-  // Home cards use icons; training listing can show the DGCA pathway composite.
-  const cardImage = course.pathway && !showPathwayImage ? undefined : course.image
-
   return (
     <Link
       to={`/solutions/training/${course.slug}`}
@@ -25,7 +19,7 @@ export function CourseCard({
     >
       <CourseVisual
         icon={course.icon}
-        image={cardImage}
+        image={course.image}
         title={course.title}
         className={compact ? 'aspect-[16/9]' : 'aspect-[16/10]'}
       />

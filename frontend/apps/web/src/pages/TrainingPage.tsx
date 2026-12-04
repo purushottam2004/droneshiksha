@@ -40,7 +40,7 @@ export function TrainingPage() {
                 />
                 <div className={`grid gap-4 ${group === 'dgca' ? 'md:grid-cols-1' : 'md:grid-cols-2'}`}>
                   {groupCourses.map((course) => (
-                    <CourseCard key={course.id} course={course} showPathwayImage />
+                    <CourseCard key={course.id} course={course} />
                   ))}
                 </div>
               </div>

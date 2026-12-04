@@ -26,9 +26,11 @@ export type Course = {
   featured?: boolean
   /** Visual motif for course cards */
   icon: CourseIconId
-  /** Optional marketing / pathway visual under public/images */
+  /** Course card / hero photo under public/images */
   image?: string
-  /** Optional labelled pillars shown with the course image */
+  /** Optional three-part pathway composite (DGCA RPC) */
+  pathwayImage?: string
+  /** Optional labelled pillars shown with the pathway image */
   pathway?: { title: string; description: string }[]
 }
 
@@ -69,7 +71,8 @@ export const courses: Course[] = [
     group: 'dgca',
     featured: true,
     icon: 'dgca',
-    image: '/images/dgca-rpc-small-medium-three-parts.jpg',
+    image: '/images/courses/dgca-rpc-small-medium.jpg',
+    pathwayImage: '/images/dgca-rpc-small-medium-three-parts.jpg',
     pathway: [
       {
         title: 'Classroom Training',
