@@ -14,6 +14,10 @@ export type Course = {
   certification: string
   group: CourseGroup
   featured?: boolean
+  /** Optional marketing / pathway visual under public/images */
+  image?: string
+  /** Optional labelled pillars shown with the course image */
+  pathway?: { title: string; description: string }[]
 }
 
 export const courseGroupLabels: Record<CourseGroup, string> = {
@@ -29,25 +33,39 @@ export const courses: Course[] = [
     title: 'DGCA Training for Small & Medium Class',
     summary: 'Regulatory remote pilot pathway covering Small and Medium class operations in India.',
     overview:
-      'Structured preparation for DGCA Remote Pilot Certification focused on Small & Medium class aircraft — air regulations, flight operations, safety and practical flying under authorised training arrangements.',
+      'Structured preparation for DGCA Remote Pilot Certification focused on Small & Medium class aircraft. The programme is delivered in three parts — classroom training (regulations, systems and safety theory), simulation training (risk-free stick time on professional simulators), and practical drone flying under authorised instructor supervision.',
     eligibility: 'As per applicable DGCA / RPTO norms (age, medical and documentation requirements apply).',
     duration: 'As per batch schedule — typically multi-day intensive',
     fees: 'On request',
     curriculum: [
-      'Aviation regulations and airspace awareness',
-      'Small & Medium class systems and performance',
-      'Flight planning and risk assessment',
-      'Practical flying exercises',
-      'Emergency procedures and safety culture',
+      'Classroom training — aviation regulations, airspace awareness, Small & Medium class systems',
+      'Simulation training — flight planning, risk assessment and controlled simulator drills',
+      'Practical drone flying — supervised outdoor exercises and emergency procedures',
+      'Safety culture and operational readiness for RPC assessment',
     ],
     outcomes: [
       'Ready for RPC assessment pathway (Small & Medium class)',
-      'Operational safety mindset',
+      'Operational safety mindset across classroom, sim and live flying',
       'Foundation for commercial remote pilot roles',
     ],
     certification: 'Aligned to DGCA RPC requirements via authorised partnership (details to be confirmed).',
     group: 'dgca',
     featured: true,
+    image: '/images/dgca-training-three-parts.jpg',
+    pathway: [
+      {
+        title: 'Classroom Training',
+        description: 'Regulations, airframe systems, flight planning and safety theory with instructor-led sessions.',
+      },
+      {
+        title: 'Simulation Training',
+        description: 'Risk-free stick time on professional flight simulators before outdoor flying.',
+      },
+      {
+        title: 'Practical Drone Flying',
+        description: 'Supervised live flying on marked training sites under DGCA-aligned instructor oversight.',
+      },
+    ],
   },
   {
     id: 'building-mro',

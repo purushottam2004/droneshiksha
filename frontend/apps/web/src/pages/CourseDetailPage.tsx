@@ -16,6 +16,7 @@ export function CourseDetailPage() {
       <PageHero
         title={course.title}
         description={course.summary}
+        imageSrc={course.image}
         actions={
           <>
             <ButtonLink to="/contact">Enquire now</ButtonLink>
@@ -30,6 +31,32 @@ export function CourseDetailPage() {
         <div className="container-ds grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="space-y-8">
             <Block title="Course overview" body={course.overview} />
+            {course.image && course.pathway ? (
+              <div>
+                <h2 className="font-display text-2xl font-bold text-navy">Three-part training pathway</h2>
+                <p className="mt-3 text-muted">
+                  DGCA Training moves from theory to simulator practice to supervised outdoor flying.
+                </p>
+                <figure className="mt-5 overflow-hidden border border-mist">
+                  <img
+                    src={course.image}
+                    alt={`${course.title} — classroom, simulation and practical drone flying`}
+                    className="w-full object-cover"
+                  />
+                  <figcaption className="grid gap-4 border-t border-mist bg-mist/30 p-5 md:grid-cols-3">
+                    {course.pathway.map((part, index) => (
+                      <div key={part.title}>
+                        <p className="text-xs font-semibold tracking-[0.18em] text-electric uppercase">
+                          Part {String(index + 1).padStart(2, '0')}
+                        </p>
+                        <h3 className="mt-2 font-display text-lg font-bold text-navy">{part.title}</h3>
+                        <p className="mt-1 text-sm text-muted">{part.description}</p>
+                      </div>
+                    ))}
+                  </figcaption>
+                </figure>
+              </div>
+            ) : null}
             <Block title="Eligibility" body={course.eligibility} />
             <Block title="Duration" body={course.duration} />
             <Block title="Fees" body={course.fees} />

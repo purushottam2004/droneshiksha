@@ -5,6 +5,7 @@ import { courseGroupLabels, courses, type CourseGroup } from '../data/courses'
 import { batches } from '../data/industries'
 
 const groupOrder: CourseGroup[] = ['dgca', 'non-dgca', 'workshops']
+const dgcaCourse = courses.find((course) => course.id === 'dgca-small-medium')
 
 export function TrainingPage() {
   return (
@@ -33,11 +34,35 @@ export function TrainingPage() {
                   eyebrow={group === 'dgca' ? 'Certification' : group === 'non-dgca' ? 'Skill enhancement' : 'Workshops'}
                   title={courseGroupLabels[group]}
                   description={
-                    group === 'non-dgca'
-                      ? 'Drone Building & MRO (Basic & Advance), Aerial Cinematography, Drones in Agriculture, Survey / GIS & Data Processing, and FPV Training.'
-                      : undefined
+                    group === 'dgca'
+                      ? 'DGCA Training is delivered as a three-part pathway: classroom training, simulation training, and practical drone flying.'
+                      : group === 'non-dgca'
+                        ? 'Drone Building & MRO (Basic & Advance), Aerial Cinematography, Drones in Agriculture, Survey / GIS & Data Processing, and FPV Training.'
+                        : undefined
                   }
                 />
+                {group === 'dgca' && dgcaCourse?.image ? (
+                  <figure className="mb-8 overflow-hidden border border-mist">
+                    <img
+                      src={dgcaCourse.image}
+                      alt="DGCA Training three-part pathway: classroom training, simulation training, and practical drone flying"
+                      className="w-full object-cover"
+                    />
+                    {dgcaCourse.pathway ? (
+                      <figcaption className="grid gap-4 border-t border-mist bg-mist/30 p-5 md:grid-cols-3">
+                        {dgcaCourse.pathway.map((part, index) => (
+                          <div key={part.title}>
+                            <p className="text-xs font-semibold tracking-[0.18em] text-electric uppercase">
+                              Part {String(index + 1).padStart(2, '0')}
+                            </p>
+                            <h3 className="mt-2 font-display text-lg font-bold text-navy">{part.title}</h3>
+                            <p className="mt-1 text-sm text-muted">{part.description}</p>
+                          </div>
+                        ))}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                ) : null}
                 <div className="grid gap-4 md:grid-cols-2">
                   {groupCourses.map((course) => (
                     <Link
