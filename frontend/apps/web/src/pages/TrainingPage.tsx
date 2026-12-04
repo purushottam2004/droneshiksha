@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
 import { EnquiryForm } from '../components/EnquiryForm'
+import { CourseCard } from '../components/CourseCard'
 import { ButtonLink, PageHero, SectionHeading } from '../components/ui'
 import { courseGroupLabels, courses, type CourseGroup } from '../data/courses'
 import { batches } from '../data/industries'
@@ -34,33 +34,13 @@ export function TrainingPage() {
                   title={courseGroupLabels[group]}
                   description={
                     group === 'non-dgca'
-                      ? 'Drone Building & MRO (Basic & Advance), Aerial Cinematography, Drones in Agriculture, Survey / GIS & Data Processing, and FPV Training.'
+                      ? 'Drone Building & MRO (Basic & Advance), Aerial Cinematography, Drones in Agriculture, GIS & Drone Data Processing, Drone Based Surveying, and FPV Training.'
                       : undefined
                   }
                 />
                 <div className={`grid gap-4 ${group === 'dgca' ? 'md:grid-cols-1' : 'md:grid-cols-2'}`}>
                   {groupCourses.map((course) => (
-                    <Link
-                      key={course.id}
-                      to={`/solutions/training/${course.slug}`}
-                      className="border border-mist transition hover:border-electric/40"
-                    >
-                      {course.image ? (
-                        <img
-                          src={course.image}
-                          alt={`${course.title} — classroom, simulation and practical drone flying`}
-                          className="w-full object-cover"
-                        />
-                      ) : null}
-                      <div className="p-5">
-                        <h3 className="font-display text-xl font-bold text-navy">{course.title}</h3>
-                        <p className="mt-2 text-sm text-muted">{course.summary}</p>
-                        <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold tracking-wide text-electric uppercase">
-                          <span>{course.duration}</span>
-                          <span>{course.fees}</span>
-                        </div>
-                      </div>
-                    </Link>
+                    <CourseCard key={course.id} course={course} showPathwayImage />
                   ))}
                 </div>
               </div>

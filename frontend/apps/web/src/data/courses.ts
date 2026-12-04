@@ -1,5 +1,15 @@
 export type CourseGroup = 'dgca' | 'non-dgca' | 'workshops'
 
+export type CourseIconId =
+  | 'dgca'
+  | 'building'
+  | 'cinema'
+  | 'agriculture'
+  | 'gis'
+  | 'survey'
+  | 'fpv'
+  | 'workshop'
+
 export type Course = {
   id: string
   slug: string
@@ -14,6 +24,8 @@ export type Course = {
   certification: string
   group: CourseGroup
   featured?: boolean
+  /** Visual motif for course cards */
+  icon: CourseIconId
   /** Optional marketing / pathway visual under public/images */
   image?: string
   /** Optional labelled pillars shown with the course image */
@@ -24,6 +36,11 @@ export const courseGroupLabels: Record<CourseGroup, string> = {
   dgca: 'DGCA Training',
   'non-dgca': 'Non-DGCA / Skill Enhancement Trainings',
   workshops: 'Drone Workshops',
+}
+
+/** Old course slugs that should redirect to a current course */
+export const courseSlugRedirects: Record<string, string> = {
+  'survey-gis-drone-data-processing': 'gis-drone-data-processing',
 }
 
 export const courses: Course[] = [
@@ -51,6 +68,7 @@ export const courses: Course[] = [
     certification: 'Aligned to DGCA RPC requirements via authorised partnership (details to be confirmed).',
     group: 'dgca',
     featured: true,
+    icon: 'dgca',
     image: '/images/dgca-rpc-small-medium-three-parts.jpg',
     pathway: [
       {
@@ -87,6 +105,7 @@ export const courses: Course[] = [
     certification: 'Course completion certificate from DroneShiksha Technologies',
     group: 'non-dgca',
     featured: true,
+    icon: 'building',
   },
   {
     id: 'cinematography',
@@ -102,6 +121,7 @@ export const courses: Course[] = [
     certification: 'Course completion certificate',
     group: 'non-dgca',
     featured: true,
+    icon: 'cinema',
   },
   {
     id: 'agriculture',
@@ -118,27 +138,51 @@ export const courses: Course[] = [
     certification: 'Course completion certificate',
     group: 'non-dgca',
     featured: true,
+    icon: 'agriculture',
   },
   {
-    id: 'survey-gis',
-    slug: 'survey-gis-drone-data-processing',
-    title: 'Survey, GIS & Drone Data Processing',
-    summary: 'From survey capture to maps, orthomosaics, GIS layers and analytics.',
+    id: 'gis-data',
+    slug: 'gis-drone-data-processing',
+    title: 'GIS & Drone Data Processing',
+    summary: 'Software-based classroom training for maps, orthomosaics, GIS layers and analytics from drone data.',
     overview:
-      'End-to-end survey planning and processing of drone data for GIS deliverables used in planning and engineering.',
-    eligibility: 'Survey, GIS and civil engineering learners.',
-    duration: 'Multi-day programme',
+      'Classroom / lab-focused programme on processing drone imagery into GIS-ready deliverables — photogrammetry concepts, orthomosaics, DSM/DTM and reporting workflows used in planning and engineering.',
+    eligibility: 'Survey, GIS, civil engineering and mapping learners.',
+    duration: 'Multi-day classroom / lab programme',
     fees: 'On request',
     curriculum: [
-      'Survey flight planning',
-      'Photogrammetry basics',
-      'Orthomosaic and DSM/DTM concepts',
-      'GIS export and reporting',
+      'Photogrammetry and drone data workflows',
+      'Orthomosaic and DSM/DTM generation concepts',
+      'GIS layer creation, export and analytics',
+      'Quality checks and client-ready reporting',
     ],
-    outcomes: ['Process sample survey datasets', 'Produce client-ready map outputs'],
+    outcomes: ['Process sample drone datasets in software', 'Produce GIS-ready map outputs'],
     certification: 'Course completion certificate',
     group: 'non-dgca',
     featured: true,
+    icon: 'gis',
+  },
+  {
+    id: 'drone-surveying',
+    slug: 'drone-based-surveying',
+    title: 'Drone Based Surveying',
+    summary: 'On-ground survey flight training — mission planning, field capture and site workflows.',
+    overview:
+      'Field-oriented training for drone-based surveying: site setup, flight planning, GCPs / checkpoints where applicable, and supervised capture missions that feed downstream GIS processing.',
+    eligibility: 'Surveyors, civil / GIS teams and learners preparing for field mapping roles.',
+    duration: 'Multi-day on-ground programme',
+    fees: 'On request',
+    curriculum: [
+      'Survey mission planning and airspace checks',
+      'Field setup, GCPs and capture discipline',
+      'Supervised survey flight exercises',
+      'Handoff to processing / GIS teams',
+    ],
+    outcomes: ['Plan and fly basic survey missions', 'Capture field-ready survey datasets'],
+    certification: 'Course completion certificate',
+    group: 'non-dgca',
+    featured: true,
+    icon: 'survey',
   },
   {
     id: 'fpv-training',
@@ -160,6 +204,7 @@ export const courses: Course[] = [
     certification: 'Course completion certificate',
     group: 'non-dgca',
     featured: true,
+    icon: 'fpv',
   },
   {
     id: 'drone-workshops',
@@ -176,6 +221,7 @@ export const courses: Course[] = [
     certification: 'Participation certificate (where applicable)',
     group: 'workshops',
     featured: true,
+    icon: 'workshop',
   },
 ]
 

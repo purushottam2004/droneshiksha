@@ -1,11 +1,14 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { EnquiryForm } from '../components/EnquiryForm'
 import { ButtonLink, PageHero } from '../components/ui'
-import { getCourse } from '../data/courses'
+import { courseSlugRedirects, getCourse } from '../data/courses'
 import { batches } from '../data/industries'
 
 export function CourseDetailPage() {
   const { slug } = useParams()
+  if (slug && courseSlugRedirects[slug]) {
+    return <Navigate to={`/solutions/training/${courseSlugRedirects[slug]}`} replace />
+  }
   const course = slug ? getCourse(slug) : undefined
   if (!course) return <Navigate to="/solutions/training" replace />
 

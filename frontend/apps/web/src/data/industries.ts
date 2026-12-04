@@ -159,8 +159,15 @@ export const batches = [
   },
   {
     id: 'b2',
-    course: 'Survey, GIS & Drone Data Processing',
+    course: 'GIS & Drone Data Processing',
     location: 'Pune, Maharashtra',
+    schedule: 'Upcoming — dates to be announced',
+    seats: 'Open for interest registration',
+  },
+  {
+    id: 'b2b',
+    course: 'Drone Based Surveying',
+    location: 'Pune / field sites',
     schedule: 'Upcoming — dates to be announced',
     seats: 'Open for interest registration',
   },

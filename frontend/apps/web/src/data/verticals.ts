@@ -20,9 +20,9 @@ export const verticals: Vertical[] = [
     title: 'Academic Training',
     shortTitle: 'Academic Training',
     summary:
-      'DGCA Small & Medium class pathways, non-DGCA skill programmes, FPV training and hands-on drone workshops.',
+      'DGCA Small & Medium class pathways, non-DGCA skill programmes, GIS, surveying, FPV training and workshops.',
     description:
-      'Academic and skill-enhancement drone education — from DGCA certification for Small & Medium class to building & MRO, cinematography, agriculture, survey/GIS and FPV training, plus workshops.',
+      'Academic and skill-enhancement drone education — from DGCA certification for Small & Medium class to building & MRO, cinematography, agriculture, GIS & data processing, drone based surveying and FPV training, plus workshops.',
     href: '/solutions/training',
     accent: '#007BFF',
     image: '/images/vertical-training.jpg',
@@ -31,7 +31,8 @@ export const verticals: Vertical[] = [
       'Non-DGCA / skill enhancement: Drone Building & MRO (Basic & Advance)',
       'Non-DGCA / skill enhancement: Aerial Cinematography',
       'Non-DGCA / skill enhancement: Drones in Agriculture',
-      'Non-DGCA / skill enhancement: Survey, GIS & Drone Data Processing',
+      'Non-DGCA / skill enhancement: GIS & Drone Data Processing',
+      'Non-DGCA / skill enhancement: Drone Based Surveying',
       'Non-DGCA / skill enhancement: FPV Training',
       'Drone Workshops',
     ],

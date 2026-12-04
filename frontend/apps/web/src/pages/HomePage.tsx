@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CourseCard } from '../components/CourseCard'
 import { ButtonLink, SectionHeading, VisualPanel } from '../components/ui'
 import { courses } from '../data/courses'
 import { galleryItems, industries, whyChoose } from '../data/industries'
@@ -8,7 +9,7 @@ import { site } from '../data/site'
 import { verticals } from '../data/verticals'
 
 export function HomePage() {
-  const featuredCourses = courses.filter((c) => c.featured).slice(0, 5)
+  const featuredCourses = courses.filter((c) => c.featured && c.group !== 'workshops').slice(0, 6)
   const featuredDrones = getProductOfferings()
   const sportsProducts = products
     .filter((p) => ['Drone Soccer', 'Arenas & Infrastructure'].includes(p.category))
@@ -109,21 +110,11 @@ export function HomePage() {
           <SectionHeading
             eyebrow="1 · Academic training"
             title="DGCA, skill enhancement and workshops"
-            description="DGCA RPC Training for Small & Medium class, non-DGCA skill programmes (Building & MRO, cinematography, agriculture, survey/GIS, FPV) and drone workshops."
+            description="DGCA RPC Training for Small & Medium class, non-DGCA skill programmes (Building & MRO, cinematography, agriculture, GIS & data processing, drone based surveying, FPV) and drone workshops."
           />
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {featuredCourses.map((course) => (
-              <Link
-                key={course.id}
-                to={`/solutions/training/${course.slug}`}
-                className="border border-mist p-5 transition hover:border-electric/40 hover:shadow-md"
-              >
-                <h3 className="font-display text-lg font-bold text-navy">{course.title}</h3>
-                <p className="mt-2 text-sm text-muted">{course.summary}</p>
-                <p className="mt-4 text-xs font-semibold tracking-wide text-electric uppercase">
-                  {course.duration}
-                </p>
-              </Link>
+              <CourseCard key={course.id} course={course} compact showFees={false} />
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
