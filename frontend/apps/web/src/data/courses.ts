@@ -30,10 +30,10 @@ export const courses: Course[] = [
   {
     id: 'dgca-small-medium',
     slug: 'dgca-training-small-medium-class',
-    title: 'DGCA Training for Small & Medium Class',
-    summary: 'Regulatory remote pilot pathway covering Small and Medium class operations in India.',
+    title: 'DGCA RPC Training for Small & Medium Class',
+    summary: 'DGCA Remote Pilot Certification pathway for Small and Medium class operations in India.',
     overview:
-      'Structured preparation for DGCA Remote Pilot Certification focused on Small & Medium class aircraft. The programme is delivered in three parts — classroom training (regulations, systems and safety theory), simulation training (risk-free stick time on professional simulators), and practical drone flying under authorised instructor supervision.',
+      'Structured preparation for DGCA Remote Pilot Certification (RPC) focused on Small & Medium class aircraft. This course includes three parts — classroom training (regulations, systems and safety theory), simulation training (risk-free stick time on professional simulators), and practical drone flying under authorised instructor supervision.',
     eligibility: 'As per applicable DGCA / RPTO norms (age, medical and documentation requirements apply).',
     duration: 'As per batch schedule — typically multi-day intensive',
     fees: 'On request',
@@ -51,7 +51,7 @@ export const courses: Course[] = [
     certification: 'Aligned to DGCA RPC requirements via authorised partnership (details to be confirmed).',
     group: 'dgca',
     featured: true,
-    image: '/images/dgca-training-three-parts.jpg',
+    image: '/images/dgca-rpc-small-medium-three-parts.jpg',
     pathway: [
       {
         title: 'Classroom Training',

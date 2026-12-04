@@ -109,7 +109,7 @@ export function HomePage() {
           <SectionHeading
             eyebrow="1 · Academic training"
             title="DGCA, skill enhancement and workshops"
-            description="DGCA Training for Small & Medium class, non-DGCA skill programmes (Building & MRO, cinematography, agriculture, survey/GIS, FPV) and drone workshops."
+            description="DGCA RPC Training for Small & Medium class, non-DGCA skill programmes (Building & MRO, cinematography, agriculture, survey/GIS, FPV) and drone workshops."
           />
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {featuredCourses.map((course) => (

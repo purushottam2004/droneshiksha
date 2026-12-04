@@ -33,9 +33,10 @@ export function CourseDetailPage() {
             <Block title="Course overview" body={course.overview} />
             {course.image && course.pathway ? (
               <div>
-                <h2 className="font-display text-2xl font-bold text-navy">Three-part training pathway</h2>
+                <h2 className="font-display text-2xl font-bold text-navy">How this course is delivered</h2>
                 <p className="mt-3 text-muted">
-                  DGCA Training moves from theory to simulator practice to supervised outdoor flying.
+                  This Small & Medium class RPC programme includes classroom training, simulation training and
+                  practical drone flying.
                 </p>
                 <figure className="mt-5 overflow-hidden border border-mist">
                   <img

@@ -152,7 +152,7 @@ export const galleryItems = [
 export const batches = [
   {
     id: 'b1',
-    course: 'DGCA Training for Small & Medium Class',
+    course: 'DGCA RPC Training for Small & Medium Class',
     location: 'Pune, Maharashtra',
     schedule: 'Upcoming — dates to be announced',
     seats: 'Limited seats',

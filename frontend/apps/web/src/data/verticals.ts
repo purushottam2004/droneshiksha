@@ -27,7 +27,7 @@ export const verticals: Vertical[] = [
     accent: '#007BFF',
     image: '/images/vertical-training.jpg',
     offerings: [
-      'DGCA Training for Small & Medium class',
+      'DGCA RPC Training for Small & Medium class',
       'Non-DGCA / skill enhancement: Drone Building & MRO (Basic & Advance)',
       'Non-DGCA / skill enhancement: Aerial Cinematography',
       'Non-DGCA / skill enhancement: Drones in Agriculture',
