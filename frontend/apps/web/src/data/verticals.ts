@@ -65,15 +65,16 @@ export const verticals: Vertical[] = [
     title: 'Drone Soccer Arena',
     shortTitle: 'Drone Soccer Arena',
     summary:
-      'Drone soccer arenas, balls, kits, training, tournaments and turnkey experiential programmes.',
+      'Drone soccer arenas, balls, kits, toy drones, training, tournaments and turnkey experiential programmes.',
     description:
-      'Compete and train with drone soccer — arena installation, equipment, coaching pathways and campus or corporate events.',
+      'Compete and train with drone soccer — arena installation, equipment, toy drones, coaching pathways and campus or corporate events.',
     href: '/solutions/sports',
     accent: '#00B4E4',
     image: '/images/vertical-sports.jpg',
     offerings: [
       'Drone Soccer Arena Installation & Commissioning',
       'Drone Soccer Balls, Kits & Accessories',
+      'Toy Drones',
       'Drone Soccer Training & Tournaments',
       'Indoor & Outdoor Arena Packages',
       'Corporate & Campus Experiential Programmes',

@@ -12,7 +12,7 @@ export function SportsPage() {
     <>
       <PageHero
         title="Drone Soccer Arena"
-        description="Arena installation, drone soccer balls and kits, training, tournaments and turnkey experiential programmes for campuses and sports venues."
+        description="Arena installation, drone soccer balls and kits, toy drones, training, tournaments and turnkey experiential programmes for campuses and sports venues."
         imageSrc="/images/vertical-sports.jpg"
         actions={
           <>
@@ -30,7 +30,8 @@ export function SportsPage() {
             <h2 className="font-display text-2xl font-bold text-navy">Drone Soccer</h2>
             <ul className="mt-4 space-y-2 text-sm text-muted">
               <li>Ball sales & team kits</li>
-              <li>Standard & custom arenas</li>
+              <li>Toy drones for practice and events</li>
+              <li>Custom arena packages</li>
               <li>Installation & commissioning</li>
               <li>Training, tournaments & championships</li>
               <li>Inter-school / inter-college competitions</li>

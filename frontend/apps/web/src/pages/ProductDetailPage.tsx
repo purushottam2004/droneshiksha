@@ -13,7 +13,10 @@ export function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
 
-  if (!product) return <Navigate to="/shop" replace />
+  if (!product) {
+    if (slug === 'standard-drone-soccer-arena') return <Navigate to="/solutions/sports" replace />
+    return <Navigate to="/shop" replace />
+  }
 
   const canBuy = product.purchaseMethod === 'buy' || product.purchaseMethod === 'buy-or-quote'
   const showQuote =

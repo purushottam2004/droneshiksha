@@ -157,7 +157,7 @@ export function HomePage() {
           <SectionHeading
             eyebrow="3 · Drone soccer arena"
             title="Compete, train and commission arenas"
-            description="Drone soccer arenas, balls, kits and turnkey experiential programmes for campuses and sports venues."
+            description="Drone soccer arenas, balls, kits, toy drones and turnkey experiential programmes for campuses and sports venues."
           />
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {sportsProducts.map((product) => (
